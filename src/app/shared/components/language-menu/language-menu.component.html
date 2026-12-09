@@ -1,0 +1,37 @@
+<nav
+  class="language-menu"
+  *transloco="let t"
+  [attr.aria-label]="t('language.label')"
+  [class.language-menu--open]="isOpen()"
+>
+  <button
+    class="language-menu__toggle"
+    #menuButton
+    aria-controls="language-menu-list"
+    type="button"
+    [attr.aria-expanded]="isOpen()"
+    [attr.aria-label]="t('language.toggle')"
+    (click)="toggle()"
+  >
+    <span class="language-menu__bar" aria-hidden="true"></span>
+    <span class="language-menu__bar" aria-hidden="true"></span>
+    <span class="language-menu__bar" aria-hidden="true"></span>
+  </button>
+  <ul class="language-menu__list" id="language-menu-list">
+    @for (lang of langs; track lang) {
+      <li>
+        <button
+          class="language-menu__option"
+          type="button"
+          [attr.aria-current]="lang === currentLang() ? 'true' : null"
+          [attr.aria-label]="labels[lang]"
+          [attr.lang]="lang"
+          (click)="select(lang)"
+        >
+          <span class="language-menu__code" aria-hidden="true">{{ lang }}</span>
+          <span class="language-menu__name" aria-hidden="true">{{ labels[lang] }}</span>
+        </button>
+      </li>
+    }
+  </ul>
+</nav>

@@ -4,6 +4,7 @@
     "codePlaceholder": "Escreve aqui o teu código secreto",
     "empty": "Escreve o teu código para continuar.",
     "invalid": "Esse código não abre nenhuma mensagem. Verifica-o e tenta de novo.",
+    "noCode": "Não tens código? Ver a mensagem",
     "submit": "Acender a árvore",
     "title": "Alguém preparou algo para ti",
     "unlocking": "A abrir…"
@@ -15,5 +16,9 @@
   "greeting": {
     "close": "Apagar as luzes",
     "defaultTitle": "Feliz Natal"
+  },
+  "language": {
+    "label": "Idioma",
+    "toggle": "Mudar o idioma"
   }
 }

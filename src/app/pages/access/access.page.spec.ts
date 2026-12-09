@@ -3,6 +3,7 @@ import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 
 import { LANG_STORAGE_KEY } from '@core/const/lang.const';
+import { PUBLIC_GREETING_CODE } from '@features/access/const/access.const';
 import {
   provideTestGreetingKdf,
   stubGreetingHost,
@@ -138,6 +139,22 @@ describe('AccessPageComponent', () => {
     expect(alerts.map((alert) => alert.textContent?.trim())).toEqual([
       'Escribe tu código para continuar.',
     ]);
+  });
+
+  it('should open the general greeting for visitors without a code', async () => {
+    await stubGreetingHost({ [PUBLIC_GREETING_CODE]: TEST_GREETING });
+    const harness = await openApp();
+    const view = harness.routeNativeElement as HTMLElement;
+    const noCodeButton = Array.from(view.querySelectorAll('button')).find(
+      (button) => button.textContent?.trim() === '¿No tienes código? Ver la felicitación'
+    );
+
+    noCodeButton?.click();
+
+    await vi.waitFor(async () => {
+      await harness.fixture.whenStable();
+      expect(harness.routeNativeElement?.textContent).toContain(TEST_GREETING.messages.es);
+    });
   });
 
   it('should keep the greeting closed to visitors without a code', async () => {

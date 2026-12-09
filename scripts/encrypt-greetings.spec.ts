@@ -2,6 +2,7 @@ import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
+import { PUBLIC_GREETING_CODE } from '../src/app/features/access/const/access.const.ts';
 import type { KdfParams } from '../src/app/features/access/models/encrypted-greeting.model.ts';
 import type { GreetingData } from '../src/app/features/greeting/models/greeting.model.ts';
 
@@ -173,5 +174,36 @@ describe('encryptGreetingsFile', () => {
     expect(published).toEqual([`${id}.json`]);
     expect(content).not.toContain('Hola Ana');
     expect(printed).toContain(`Ana: ${code}`);
+  });
+
+  it('should warn when no greeting answers the "no code" link', async () => {
+    const sourcePath = join(workDir, 'greetings.local.json');
+    await writeFile(sourcePath, JSON.stringify({ recipients: [recipient('Ana')] }));
+
+    const printed = await encryptGreetingsFile({
+      kdf: TEST_KDF,
+      outDir: join(workDir, 'out'),
+      sourcePath,
+    });
+
+    expect(printed).toContain(
+      `Warning: no greeting uses the public code "${PUBLIC_GREETING_CODE}", so the "no code" link opens nothing.`
+    );
+  });
+
+  it('should not warn when the general greeting uses the public code', async () => {
+    const sourcePath = join(workDir, 'greetings.local.json');
+    await writeFile(
+      sourcePath,
+      JSON.stringify({ recipients: [recipient('General', PUBLIC_GREETING_CODE)] })
+    );
+
+    const printed = await encryptGreetingsFile({
+      kdf: TEST_KDF,
+      outDir: join(workDir, 'out'),
+      sourcePath,
+    });
+
+    expect(printed).toBe(`General: ${PUBLIC_GREETING_CODE}`);
   });
 });
