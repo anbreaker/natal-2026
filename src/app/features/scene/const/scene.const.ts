@@ -37,5 +37,8 @@ export const BOKEH_PHOTO = {
   webp: `${SCENE_DIR}/tree-bokeh-portrait.webp`,
 } as const;
 
-/** Time the light-up needs before the greeting opens; keep it in step with the --scene-* tokens. */
-export const SCENE_LIGHT_UP_MS = 2200;
+/**
+ * Time before the greeting opens: right as the star flash ends (--scene-flash-delay + duration),
+ * so the page never changes mid-flash. Keep it in step with those tokens.
+ */
+export const SCENE_LIGHT_UP_MS = 3600;

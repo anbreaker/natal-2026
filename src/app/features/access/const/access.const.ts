@@ -15,6 +15,12 @@ export const GREETINGS_DIR = 'assets/greetings';
 
 export const GREETING_FILE_EXTENSION = '.json';
 
+/**
+ * Code of the general greeting, opened by the "no code" link. It is public on purpose: it only
+ * opens that greeting, and every personal greeting keeps its own key.
+ */
+export const PUBLIC_GREETING_CODE = 'feliz-navidad-para-todos-vosotros';
+
 export const ACCESS_SESSION_KEY = 'natal-2026:greeting';
 
 export const ACCESS_STATUS = {
