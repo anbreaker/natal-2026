@@ -1,0 +1,117 @@
+:host {
+  display: block;
+  inset: 0;
+  overflow: hidden;
+  position: absolute;
+}
+
+.christmas-scene {
+  inset: 0;
+  position: absolute;
+  transform-origin: 50% 48%;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+/* The camera pushes in while the lights come on. */
+.christmas-scene--lit {
+  transform: scale(var(--scene-push-scale));
+  transition: transform var(--scene-push-duration) var(--ease-camera) var(--scene-push-delay);
+}
+
+.christmas-scene__layer {
+  inset: 0;
+  position: absolute;
+}
+
+.christmas-scene__image {
+  block-size: 100%;
+  inline-size: 100%;
+  max-inline-size: none;
+  object-fit: cover;
+}
+
+/*
+ * A gradient three times taller than the photo slides up, so the lit room appears from the floor
+ * to the star. Both photos are pixel-aligned, so only the lights seem to change.
+ */
+.christmas-scene__layer--lights {
+  mask-image: linear-gradient(to top, #000 0%, #000 33%, transparent 50%);
+  mask-position: 0 0%;
+  mask-repeat: no-repeat;
+  mask-size: 100% 300%;
+  transition: mask-position var(--duration-slow) var(--ease-out);
+}
+
+.christmas-scene--lit .christmas-scene__layer--lights {
+  mask-position: 0 100%;
+  transition: mask-position var(--scene-lights-duration) var(--ease-in-out)
+    var(--scene-lights-delay);
+}
+
+.christmas-scene__layer--bloom {
+  filter: blur(8px) brightness(1.4) saturate(1.2);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.christmas-scene--lit .christmas-scene__layer--bloom {
+  opacity: var(--scene-bloom-opacity);
+  transition: opacity var(--scene-bloom-duration) var(--ease-out) var(--scene-bloom-delay);
+}
+
+/* The star sits at about a quarter of the height, centred, in both photo pairs. */
+.christmas-scene__flash {
+  aspect-ratio: 1;
+  background: radial-gradient(
+    circle,
+    var(--color-flash) 0%,
+    var(--color-flash-glow) 30%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  inline-size: 10rem;
+  inset-block-start: 26%;
+  inset-inline-start: 50%;
+  opacity: 0;
+  position: absolute;
+  translate: -50% -50%;
+}
+
+.christmas-scene--lit .christmas-scene__flash {
+  animation: star-flash var(--scene-flash-duration) var(--ease-out) var(--scene-flash-delay) both;
+}
+
+@keyframes star-flash {
+  0% {
+    opacity: 0;
+    scale: 0.2;
+  }
+
+  30% {
+    opacity: 1;
+    scale: 1;
+  }
+
+  100% {
+    opacity: 0;
+    scale: 2.4;
+  }
+}
+
+@media (min-width: 1024px) {
+  .christmas-scene__flash {
+    inline-size: 12.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-scene,
+  .christmas-scene--lit {
+    transform: none;
+  }
+
+  .christmas-scene--lit .christmas-scene__flash {
+    animation: none;
+  }
+}

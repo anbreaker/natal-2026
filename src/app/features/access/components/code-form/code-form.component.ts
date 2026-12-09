@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
 import { TranslocoDirective } from '@jsverse/transloco';
 
 import { ACCESS_STATUS, type AccessStatus } from '@features/access/const/access.const';
@@ -17,11 +17,14 @@ export class CodeFormComponent {
 
   protected readonly isInvalid = computed(() => this.status() === ACCESS_STATUS.invalid);
   protected readonly isUnlocking = computed(() => this.status() === ACCESS_STATUS.unlocking);
+  /** Set by our own check: the form opts out of the browser's bubble so only one message shows. */
+  protected readonly isEmpty = signal(false);
 
   protected submit(event: SubmitEvent, code: string): void {
     event.preventDefault();
-    if (this.isUnlocking() || !code.trim()) return;
+    if (this.isUnlocking()) return;
 
-    this.codeSubmitted.emit(code);
+    this.isEmpty.set(!code.trim());
+    if (!this.isEmpty()) this.codeSubmitted.emit(code);
   }
 }

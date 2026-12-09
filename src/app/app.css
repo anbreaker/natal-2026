@@ -3,3 +3,11 @@
   flex-direction: column;
   min-height: 100dvh;
 }
+
+/* Discreet signature in the top corner, above every page and its scene. */
+.app__brand {
+  inset-block-start: var(--space-2);
+  inset-inline-end: calc(var(--gutter) - var(--space-1));
+  position: fixed;
+  z-index: 1;
+}

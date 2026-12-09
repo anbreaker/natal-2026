@@ -19,4 +19,8 @@ export class GreetingMessageComponent {
   protected readonly message = computed(
     () => this.greeting().messages[this.languageStore.currentLang()]
   );
+
+  protected readonly personalTitle = computed(
+    () => this.greeting().titles?.[this.languageStore.currentLang()] ?? null
+  );
 }

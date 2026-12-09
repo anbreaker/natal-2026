@@ -1,4 +1,4 @@
-<form class="code-form" *transloco="let t" (submit)="submit($event, codeInput.value)">
+<form class="code-form" novalidate *transloco="let t" (submit)="submit($event, codeInput.value)">
   <label class="code-form__label" for="access-code">{{ t('access.codeLabel') }}</label>
   <input
     class="code-form__input"
@@ -10,11 +10,13 @@
     required
     spellcheck="false"
     type="text"
-    [attr.aria-describedby]="isInvalid() ? 'access-code-error' : null"
-    [attr.aria-invalid]="isInvalid()"
+    [attr.aria-describedby]="isEmpty() || isInvalid() ? 'access-code-error' : null"
+    [attr.aria-invalid]="isEmpty() || isInvalid()"
     [placeholder]="t('access.codePlaceholder')"
   />
-  @if (isInvalid()) {
+  @if (isEmpty()) {
+    <p class="code-form__error" id="access-code-error" role="alert">{{ t('access.empty') }}</p>
+  } @else if (isInvalid()) {
     <p class="code-form__error" id="access-code-error" role="alert">{{ t('access.invalid') }}</p>
   }
   <button class="code-form__submit" type="submit" [disabled]="isUnlocking()">

@@ -65,6 +65,11 @@ const generatePassphrase = (): string => {
 const assertCompleteGreeting = ({ greeting, name }: GreetingRecipient): void => {
   const missingLang = SUPPORTED_LANGS.find((lang) => !greeting.messages?.[lang]?.trim());
   if (missingLang) throw new Error(`${name}: missing message for "${missingLang}"`);
+
+  // A personal title is optional, but once given it must read right in every language.
+  const { titles } = greeting;
+  const missingTitle = titles && SUPPORTED_LANGS.find((lang) => !titles[lang]?.trim());
+  if (missingTitle) throw new Error(`${name}: missing title for "${missingTitle}"`);
 };
 
 const resolveCode = ({ code, name }: GreetingRecipient, usedCodes: Set<string>): string => {

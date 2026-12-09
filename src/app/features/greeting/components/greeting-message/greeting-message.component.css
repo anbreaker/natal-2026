@@ -1,18 +1,27 @@
+:host {
+  display: block;
+}
+
 .greeting-message {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  inline-size: min(100%, 40rem);
 }
 
 .greeting-message__title {
-  color: var(--color-accent);
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 8vw, 3.5rem);
+  font-size: clamp(2.75rem, 13vw, 5rem);
+  line-height: 1;
 }
 
 .greeting-message__text {
-  text-align: start;
+  font-size: 1.125rem;
+  line-height: 1.6;
   /* Keeps the paragraph breaks written in the source greeting. */
   white-space: pre-line;
+}
+
+@media (min-width: 1024px) {
+  .greeting-message__text {
+    font-size: 1.25rem;
+  }
 }

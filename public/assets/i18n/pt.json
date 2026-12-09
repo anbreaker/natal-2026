@@ -1,15 +1,19 @@
 {
   "access": {
     "codeLabel": "O teu código",
-    "codePlaceholder": "palavra-palavra-palavra-palavra-palavra",
+    "codePlaceholder": "Escreve aqui o teu código secreto",
+    "empty": "Escreve o teu código para continuar.",
     "invalid": "Esse código não abre nenhuma mensagem. Verifica-o e tenta de novo.",
-    "submit": "Abrir a minha mensagem",
-    "subtitle": "Escreve o código que recebeste para abrir a tua mensagem.",
-    "title": "Feliz Natal 2026",
+    "submit": "Acender a árvore",
+    "title": "Alguém preparou algo para ti",
     "unlocking": "A abrir…"
   },
+  "brand": {
+    "kicker": "Consoada 2026",
+    "rootdevsLink": "rootdevs.es, abre numa nova janela"
+  },
   "greeting": {
-    "close": "Fechar mensagem",
+    "close": "Apagar as luzes",
     "defaultTitle": "Feliz Natal"
   }
 }
