@@ -97,6 +97,32 @@ describe('encryptRecipients', () => {
     ).rejects.toThrow('Bruno: the code is already used by another recipient');
   });
 
+  it('should reject a personal title that misses a language', async () => {
+    const partial = recipient('Ana');
+    partial.greeting.titles = { en: 'Merry Christmas, Ana', es: 'Feliz Navidad, Ana', pt: '' };
+
+    await expect(encryptRecipients([partial], TEST_KDF)).rejects.toThrow(
+      'Ana: missing title for "pt"'
+    );
+  });
+
+  it('should publish a personal title encrypted with the message', async () => {
+    const personal = recipient('Ana', 'reno-faro-canela-siete-luna');
+    personal.greeting.titles = {
+      en: 'Merry Christmas, Ana',
+      es: 'Feliz Navidad, Ana',
+      pt: 'Feliz Natal, Ana',
+    };
+
+    const { files } = await encryptRecipients([personal], TEST_KDF);
+    const { key } = await deriveGreetingSecrets('reno-faro-canela-siete-luna', TEST_KDF);
+
+    expect(JSON.stringify(files[0].payload)).not.toContain('Ana');
+    expect(JSON.parse(await decryptGreeting(files[0].payload, key)).titles).toEqual(
+      personal.greeting.titles
+    );
+  });
+
   it('should reject a greeting with a missing language', async () => {
     const incomplete = recipient('Ana');
     incomplete.greeting.messages.pt = ' ';

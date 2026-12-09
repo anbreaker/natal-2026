@@ -4,9 +4,25 @@
       "greeting": {
         "messageKey": "greeting.defaultTitle",
         "messages": {
-          "en": "Hi Alex! Merry Christmas and a wonderful 2027.",
-          "es": "¡Hola Alex! Feliz Navidad y un 2027 maravilloso.",
-          "pt": "Olá Alex! Feliz Natal e um 2027 maravilhoso."
+          "en": "Merry Christmas and a wonderful 2027 to everyone!",
+          "es": "¡Feliz Navidad y un 2027 maravilloso para todos!",
+          "pt": "Feliz Natal e um 2027 maravilhoso para todos!"
+        }
+      },
+      "name": "General"
+    },
+    {
+      "greeting": {
+        "messageKey": "greeting.defaultTitle",
+        "messages": {
+          "en": "Hi Alex! Thanks for this year together.",
+          "es": "¡Hola Alex! Gracias por este año juntos.",
+          "pt": "Olá Alex! Obrigado por este ano juntos."
+        },
+        "titles": {
+          "en": "Merry Christmas, Alex",
+          "es": "Feliz Navidad, Alex",
+          "pt": "Feliz Natal, Alex"
         }
       },
       "name": "Alex"

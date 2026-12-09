@@ -104,6 +104,7 @@ describe('AccessStore', () => {
     ['an object without messages', { messageKey: 'greeting.defaultTitle' }],
     ['a missing language', { ...TEST_GREETING, messages: { en: 'Hi', es: 'Hola' } }],
     ['a value that is not an object', 'greeting'],
+    ['a personal title without every language', { ...TEST_GREETING, titles: { es: 'Hola' } }],
   ])('should ignore a session entry with %s', (_case, stored) => {
     sessionStorage.setItem(ACCESS_SESSION_KEY, JSON.stringify(stored));
 

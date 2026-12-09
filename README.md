@@ -56,7 +56,9 @@ It is developed with AI coding agents using Organic-Driven Development with [gen
 
 ### 🔐 Greetings and encryption
 
-1. Copy `greetings.example.json` to `greetings.local.json` and write one entry per recipient. `name` is a local label and is never published. `code` is optional.
+1. Copy `greetings.example.json` to `greetings.local.json` and write one entry per greeting. `name` is a local label and is never published. `code` is optional.
+   - **A general greeting** for many people is one entry whose code you share with all of them. It shows the shared title ("Merry Christmas").
+   - **A personal greeting** is one entry per person with its own code. Add `titles` (all three languages) to greet them by name, for example "Merry Christmas, Ana". The title is encrypted with the message.
 2. Run `npm run greetings:encrypt`. It prints `name: code` for each recipient. It generates a code for every recipient without one and writes it back to the source, so codes stay stable across runs.
 3. Commit `public/assets/greetings/` (ciphertext only) and hand each code out privately.
 
@@ -212,7 +214,9 @@ Se desarrolla con agentes de IA usando Organic-Driven Development con [gentle-ai
 
 ### 🔐 Saludos y cifrado
 
-1. Copia `greetings.example.json` a `greetings.local.json` y escribe una entrada por destinatario. `name` es una etiqueta local y nunca se publica. `code` es opcional.
+1. Copia `greetings.example.json` a `greetings.local.json` y escribe una entrada por saludo. `name` es una etiqueta local y nunca se publica. `code` es opcional.
+   - **Un saludo general** para mucha gente es una entrada cuyo código compartes con todos. Muestra el título común («Feliz Navidad»).
+   - **Un saludo personal** es una entrada por persona con su propio código. Añade `titles` (los tres idiomas) para saludarla por su nombre, por ejemplo «Feliz Navidad, Ana». El título se cifra junto con el mensaje.
 2. Ejecuta `npm run greetings:encrypt`. Muestra `nombre: código` por cada destinatario. Genera un código para quien no tenga y lo guarda en el origen, así los códigos no cambian entre ejecuciones.
 3. Commitea `public/assets/greetings/` (solo texto cifrado) y entrega cada código en privado.
 
@@ -368,7 +372,9 @@ hotfix/*   <- correcciones urgentes
 
 ### 🔐 Mensagens e cifra
 
-1. Copia `greetings.example.json` para `greetings.local.json` e escreve uma entrada por destinatário. `name` é uma etiqueta local e nunca é publicada. `code` é opcional.
+1. Copia `greetings.example.json` para `greetings.local.json` e escreve uma entrada por mensagem. `name` é uma etiqueta local e nunca é publicada. `code` é opcional.
+   - **Uma mensagem geral** para muitas pessoas é uma entrada cujo código partilhas com todas. Mostra o título comum («Feliz Natal»).
+   - **Uma mensagem pessoal** é uma entrada por pessoa com o seu próprio código. Acrescenta `titles` (os três idiomas) para a cumprimentar pelo nome, por exemplo «Feliz Natal, Ana». O título é cifrado com a mensagem.
 2. Executa `npm run greetings:encrypt`. Mostra `nome: código` para cada destinatário. Gera um código para quem não tiver e guarda-o na origem, para que os códigos não mudem entre execuções.
 3. Faz _commit_ de `public/assets/greetings/` (só texto cifrado) e entrega cada código em privado.
 
