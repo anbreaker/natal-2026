@@ -14,11 +14,12 @@ const hasEveryLang = (value: unknown): boolean =>
 export function isGreetingData(value: unknown): value is GreetingData {
   if (!isRecord(value) || typeof value['messageKey'] !== 'string') return false;
 
-  const { messages, titles, videoUrl } = value;
+  const { messages, signature, titles, videoUrl } = value;
 
   return (
     hasEveryLang(messages) &&
     (titles === undefined || hasEveryLang(titles)) &&
+    (signature === undefined || typeof signature === 'string') &&
     (videoUrl === undefined || typeof videoUrl === 'string')
   );
 }

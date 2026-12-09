@@ -4,6 +4,7 @@
     <img class="greeting-page__photo" alt="" fetchpriority="high" [src]="bokeh.webp" />
   </picture>
   <div class="greeting-page__scrim" aria-hidden="true"></div>
+  <div class="greeting-page__top-fade" aria-hidden="true"></div>
   <div class="greeting-page__content">
     <p class="greeting-page__kicker greeting-page__line">{{ t('brand.kicker') }}</p>
     @if (store.greeting(); as greeting) {
