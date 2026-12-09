@@ -1,0 +1,30 @@
+.rootdevs-link {
+  align-items: center;
+  border-radius: var(--radius-md);
+  display: flex;
+  min-block-size: var(--touch-target);
+  opacity: 0.55;
+  padding-inline: var(--space-1);
+  transition: opacity var(--duration-fast) var(--ease-out);
+
+  &:hover {
+    opacity: 1;
+  }
+
+  &:focus-visible {
+    opacity: 1;
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+.rootdevs-link__logo {
+  block-size: 1.5rem;
+  inline-size: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rootdevs-link {
+    transition: none;
+  }
+}
