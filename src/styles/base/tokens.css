@@ -6,6 +6,7 @@
   --color-text-muted: #a9adbd;
   --color-accent: #e0b04a;
   --color-on-accent: #1a1405;
+  --color-error: #ff8a80;
 
   --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-display: Georgia, 'Times New Roman', serif;

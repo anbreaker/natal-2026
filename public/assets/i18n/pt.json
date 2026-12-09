@@ -1,6 +1,15 @@
 {
-  "home": {
-    "subtitle": "Algo novo está a caminho. Volta em breve.",
-    "title": "Feliz Natal 2026"
+  "access": {
+    "codeLabel": "O teu código",
+    "codePlaceholder": "palavra-palavra-palavra-palavra-palavra",
+    "invalid": "Esse código não abre nenhuma mensagem. Verifica-o e tenta de novo.",
+    "submit": "Abrir a minha mensagem",
+    "subtitle": "Escreve o código que recebeste para abrir a tua mensagem.",
+    "title": "Feliz Natal 2026",
+    "unlocking": "A abrir…"
+  },
+  "greeting": {
+    "close": "Fechar mensagem",
+    "defaultTitle": "Feliz Natal"
   }
 }

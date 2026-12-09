@@ -1,0 +1,5 @@
+<main class="access" *transloco="let t">
+  <h1 class="access__title">{{ t('access.title') }}</h1>
+  <p class="access__subtitle">{{ t('access.subtitle') }}</p>
+  <app-code-form [status]="store.status()" (codeSubmitted)="openGreeting($event)" />
+</main>

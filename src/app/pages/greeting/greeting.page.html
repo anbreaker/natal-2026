@@ -1,0 +1,8 @@
+<main class="greeting-page" *transloco="let t">
+  @if (store.greeting(); as greeting) {
+  <app-greeting-message [greeting]="greeting" />
+  }
+  <button class="greeting-page__close" type="button" (click)="close()">
+    {{ t('greeting.close') }}
+  </button>
+</main>
