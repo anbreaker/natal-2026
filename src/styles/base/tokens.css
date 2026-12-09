@@ -17,6 +17,7 @@
   --color-button-ghost: rgb(16 12 8 / 0.55);
   --color-flash: rgb(255 240 200 / 0.95);
   --color-flash-glow: rgb(255 205 110 / 0.45);
+  --color-glint: #fffdf6;
 
   --font-body: 'Figtree Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Lora Variable', Georgia, 'Times New Roman', serif;
@@ -44,6 +45,9 @@
   --duration-base: 400ms;
   --duration-slow: 800ms;
   --duration-page: 1.2s;
+  --duration-glint: 6s;
+  --glint-delay: 2s;
+  --glint-light-step: 120ms;
   --page-blur: 24px;
   --page-in-delay: 0s;
 

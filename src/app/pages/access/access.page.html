@@ -14,7 +14,36 @@
         [disabled]="isUnlocking()"
         (click)="openGreeting(publicGreetingCode)"
       >
-        {{ t('access.noCode') }}
+        <span class="access__no-code-label">{{ t('access.noCode') }}</span>
+        <!-- Decorative shooting star, like the glitter ones hung over a nativity scene. -->
+        <svg class="access__comet" aria-hidden="true" focusable="false" viewBox="0 0 48 24">
+          <defs>
+            <linearGradient id="access-comet-tail" x1="0" x2="1">
+              <stop offset="0" stop-color="currentColor" stop-opacity="0" />
+              <stop offset="1" stop-color="currentColor" />
+            </linearGradient>
+          </defs>
+          <path
+            class="access__comet-tail"
+            d="M31 9.5C22 7 12 8 2 12c10-1 20 0 30 2Z"
+            fill="url(#access-comet-tail)"
+          />
+          <path
+            class="access__comet-tail"
+            d="M31.5 12.5C22 13.5 13 16 5 19.5c9-3.5 18-4.5 27-5Z"
+            fill="url(#access-comet-tail)"
+          />
+          <path
+            class="access__comet-star"
+            d="M38 3l2 5.25 5.61.28-4.38 3.52 1.47 5.42L38 14.4l-4.7 3.07 1.47-5.42-4.38-3.52L36 8.25Z"
+          />
+          <circle class="access__comet-light" cx="10" cy="11" r="0.9" style="--light: 0" />
+          <circle class="access__comet-light" cx="13" cy="16.6" r="0.8" style="--light: 1" />
+          <circle class="access__comet-light" cx="19" cy="10.2" r="0.9" style="--light: 2" />
+          <circle class="access__comet-light" cx="24" cy="14.4" r="0.8" style="--light: 3" />
+          <circle class="access__comet-light" cx="27" cy="10.4" r="0.9" style="--light: 4" />
+          <circle class="access__comet-light" cx="38" cy="11" r="1" style="--light: 5" />
+        </svg>
       </button>
     </div>
   </div>
