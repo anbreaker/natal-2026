@@ -32,10 +32,13 @@ export const SCENE_LAYERS: readonly SceneLayer[] = [
   { className: 'christmas-scene__layer--bloom', photo: ROOM_LIGHTS_ON },
 ];
 
-export const BOKEH_PHOTO = {
-  avif: `${SCENE_DIR}/tree-bokeh-portrait.avif`,
-  webp: `${SCENE_DIR}/tree-bokeh-portrait.webp`,
-} as const;
+/** Greeting backdrop: bokeh kept to the edges so the centred message reads on a calm, dark middle. */
+export const BOKEH_PHOTO: ScenePhoto = {
+  landscapeAvif: `${SCENE_DIR}/greeting-bokeh-landscape.avif`,
+  landscapeWebp: `${SCENE_DIR}/greeting-bokeh-landscape.webp`,
+  portraitAvif: `${SCENE_DIR}/greeting-bokeh-portrait.avif`,
+  portraitWebp: `${SCENE_DIR}/greeting-bokeh-portrait.webp`,
+};
 
 /**
  * Time before the greeting opens: right as the star flash ends (--scene-flash-delay + duration),

@@ -1,7 +1,14 @@
+@property --greeting-text-fade {
+  inherits: false;
+  initial-value: 0px;
+  syntax: '<length>';
+}
+
+/* The message scrolls inside its own column, so the photo and the page never move. */
 .greeting-page {
+  block-size: 100dvh;
   flex: 1;
   isolation: isolate;
-  min-block-size: 100dvh;
   overflow: hidden;
   position: relative;
 }
@@ -23,35 +30,29 @@
 }
 
 .greeting-page__scrim {
+  /* Phones: light at the edges, where the photo keeps its bokeh; darkest behind the text. */
   background: linear-gradient(
-    var(--color-scrim-warm) 0%,
-    var(--color-scrim-warm-soft) 60%,
-    var(--color-scrim-warm) 100%
+    var(--color-scrim-warm-soft) 0%,
+    var(--color-scrim-warm) 25%,
+    var(--color-scrim-warm) 75%,
+    var(--color-scrim-warm-soft) 100%
   );
   inset: 0;
   position: fixed;
 }
 
-/* Phones: text scrolling up fades out under the fixed logo and menu instead of colliding. */
-.greeting-page__top-fade {
-  backdrop-filter: blur(8px);
-  background: var(--color-scrim);
-  block-size: calc(var(--touch-target) + 2 * var(--space-4));
-  inset-block-start: 0;
-  inset-inline: 0;
-  /* The mask, not the colour, does the fade, so the blur also melts away at the bottom edge. */
-  mask-image: linear-gradient(#000 55%, transparent);
-  pointer-events: none;
-  position: fixed;
-  z-index: 1;
-}
-
+/*
+ * Text scrolling up melts into the photo before it reaches the fixed logo and menu. The fade only
+ * grows once the column scrolls, so nothing is faded at rest.
+ */
 .greeting-page__content {
   align-items: center;
+  block-size: 100%;
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  min-block-size: 100dvh;
+  mask-image: linear-gradient(transparent, #000 var(--greeting-text-fade));
+  overflow-y: auto;
   padding: var(--space-6) var(--gutter) var(--space-5);
   position: relative;
   text-align: center;
@@ -100,6 +101,27 @@
   }
 }
 
+@supports (animation-timeline: scroll()) {
+  .greeting-page__content {
+    animation: text-fade-in linear both;
+    animation-range: 0 var(--greeting-text-fade-range);
+    animation-timeline: scroll(self);
+  }
+}
+
+/* Without scroll-driven animations the fade stays on, a little below the fixed logo and menu. */
+@supports not (animation-timeline: scroll()) {
+  .greeting-page__content {
+    --greeting-text-fade: var(--greeting-text-fade-size);
+  }
+}
+
+@keyframes text-fade-in {
+  to {
+    --greeting-text-fade: var(--greeting-text-fade-size);
+  }
+}
+
 @keyframes rack-focus {
   from {
     filter: blur(6px);
@@ -115,10 +137,6 @@
 }
 
 @media (min-width: 1024px) {
-  .greeting-page__top-fade {
-    display: none;
-  }
-
   .greeting-page__scrim {
     background: radial-gradient(
       ellipse 60% 90% at center,
@@ -128,11 +146,10 @@
     );
   }
 
-  /* Narrower centred column; it grows past the viewport with long messages and scrolls. */
+  /* The scroller stays full width (the wheel works anywhere); the padding centres the column. */
   .greeting-page__content {
-    inline-size: min(100%, calc(40rem + 2 * var(--gutter)));
-    justify-content: center;
-    margin-inline: auto;
+    justify-content: safe center;
+    padding-inline: max(var(--gutter), calc((100% - 40rem) / 2));
   }
 
   .greeting-page__close {
