@@ -1,15 +1,25 @@
-/* Placeholder palette: the visual concept for 2026 is still to be defined. */
+/* Direction D, "Nochebuena se enciende": warm gold on a dark, realistic Christmas Eve scene. */
 :root {
-  --color-bg: #0b1020;
-  --color-surface: #141a2e;
-  --color-text: #f4f1ea;
-  --color-text-muted: #a9adbd;
-  --color-accent: #e0b04a;
-  --color-on-accent: #1a1405;
+  --color-bg: #0a0c12;
+  --color-surface: rgb(10 12 18 / 0.7);
+  --color-text: #f7eedc;
+  --color-text-muted: #d9cdb6;
+  --color-accent: #e8c27a;
+  --color-accent-hover: #f5dca6;
+  --color-on-accent: #1a1208;
+  --color-border: rgb(232 194 122 / 0.5);
   --color-error: #ff8a80;
+  /* Scrims keep text readable over the photos. */
+  --color-scrim: rgb(6 8 12 / 0.85);
+  --color-scrim-soft: rgb(6 8 12 / 0.6);
+  --color-scrim-warm: rgb(10 8 6 / 0.7);
+  --color-scrim-warm-soft: rgb(10 8 6 / 0.35);
+  --color-button-ghost: rgb(16 12 8 / 0.55);
+  --color-flash: rgb(255 240 200 / 0.95);
+  --color-flash-glow: rgb(255 205 110 / 0.45);
 
-  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-display: Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -19,28 +29,53 @@
   --space-6: 4rem;
   --space-7: 6rem;
 
-  --gutter: 1.25rem;
+  --gutter: 1.75rem;
   --touch-target: 2.75rem;
+  --control-height: 3.25rem;
 
   --radius-sm: 0.125rem;
   --radius-md: 0.75rem;
+  --radius-pill: 999px;
 
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-camera: cubic-bezier(0.3, 0, 0.2, 1);
   --duration-fast: 180ms;
   --duration-base: 400ms;
   --duration-slow: 800ms;
+
+  /* Light-up timeline. SCENE_LIGHT_UP_MS (features/scene/const/scene.const.ts) waits for it. */
+  --scene-push-delay: 0.2s;
+  --scene-push-duration: 2.6s;
+  --scene-push-scale: 1.12;
+  --scene-lights-delay: 0.25s;
+  --scene-lights-duration: 1.5s;
+  --scene-bloom-delay: 1.3s;
+  --scene-bloom-duration: 1s;
+  --scene-bloom-opacity: 0.25;
+  --scene-flash-delay: 1.55s;
+  --scene-flash-duration: 1.1s;
+  --scene-ui-fade: 350ms;
+
+  /* Greeting entrance, after the route's crossfade. */
+  --greeting-rack-duration: 1.4s;
+  --greeting-line-delay: 0.3s;
+  --greeting-line-stagger: 0.12s;
+  --greeting-line-duration: 0.6s;
 
   color-scheme: dark;
 }
 
 @media (min-width: 768px) {
   :root {
-    --gutter: 2rem;
+    --gutter: 3rem;
   }
 }
 
 @media (min-width: 1024px) {
   :root {
-    --gutter: 3rem;
+    --gutter: 6rem;
+    /* A wide screen shows more of the room, so a smaller push-in reads the same. */
+    --scene-push-scale: 1.08;
   }
 }

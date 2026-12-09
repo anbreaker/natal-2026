@@ -1,0 +1,25 @@
+<div class="christmas-scene" aria-hidden="true" [class.christmas-scene--lit]="lit()">
+  @for (layer of layers; track layer.className; let isFirst = $first) {
+    <picture class="christmas-scene__layer" [class]="layer.className">
+      <source
+        type="image/avif"
+        [attr.media]="landscapeQuery"
+        [attr.srcset]="layer.photo.landscapeAvif"
+      />
+      <source
+        type="image/webp"
+        [attr.media]="landscapeQuery"
+        [attr.srcset]="layer.photo.landscapeWebp"
+      />
+      <source type="image/avif" [attr.srcset]="layer.photo.portraitAvif" />
+      <img
+        class="christmas-scene__image"
+        alt=""
+        decoding="async"
+        [attr.fetchpriority]="isFirst ? 'high' : null"
+        [src]="layer.photo.portraitWebp"
+      />
+    </picture>
+  }
+  <div class="christmas-scene__flash"></div>
+</div>

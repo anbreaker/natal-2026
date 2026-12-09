@@ -38,6 +38,18 @@ describe('GreetingPageComponent', () => {
     expect(view.textContent).toContain(TEST_GREETING.messages.en);
   });
 
+  it('should offer to turn the lights off', async () => {
+    const harness = await openGreeting();
+    TestBed.inject(LanguageStore).setLang('es');
+    await harness.fixture.whenStable();
+
+    const view = harness.routeNativeElement as HTMLElement;
+    expect(view.querySelector('button')?.textContent?.trim()).toBe('Apagar las luces');
+    expect(view.querySelector('.greeting-page__kicker')?.textContent?.trim()).toBe(
+      'Nochebuena 2026'
+    );
+  });
+
   it('should close the greeting and go back to the code form', async () => {
     const harness = await openGreeting();
 

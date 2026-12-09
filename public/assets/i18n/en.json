@@ -1,15 +1,19 @@
 {
   "access": {
     "codeLabel": "Your code",
-    "codePlaceholder": "word-word-word-word-word",
+    "codePlaceholder": "Type your secret code here",
+    "empty": "Type your code to continue.",
     "invalid": "That code does not open any greeting. Check it and try again.",
-    "submit": "Open my greeting",
-    "subtitle": "Enter the code you received to open your greeting.",
-    "title": "Merry Christmas 2026",
+    "submit": "Light up the tree",
+    "title": "Someone made something for you",
     "unlocking": "Opening…"
   },
+  "brand": {
+    "kicker": "Christmas Eve 2026",
+    "rootdevsLink": "rootdevs.es, opens in a new window"
+  },
   "greeting": {
-    "close": "Close greeting",
+    "close": "Turn off the lights",
     "defaultTitle": "Merry Christmas"
   }
 }

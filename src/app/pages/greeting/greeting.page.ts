@@ -5,6 +5,7 @@ import { TranslocoDirective } from '@jsverse/transloco';
 import { ROUTE_PATHS } from '@core/const/routes.const';
 import { AccessStore } from '@features/access/store/access.store';
 import { GreetingMessageComponent } from '@features/greeting/components/greeting-message/greeting-message.component';
+import { BOKEH_PHOTO } from '@features/scene/const/scene.const';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -16,6 +17,8 @@ import { GreetingMessageComponent } from '@features/greeting/components/greeting
 export class GreetingPageComponent {
   private readonly router = inject(Router);
   protected readonly store = inject(AccessStore);
+
+  protected readonly bokeh = BOKEH_PHOTO;
 
   protected async close(): Promise<void> {
     this.store.lock();

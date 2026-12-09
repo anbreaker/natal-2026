@@ -1,0 +1,41 @@
+const SCENE_DIR = 'assets/images/scene';
+
+/** Landscape screens get the wide photo pair; everything else gets the portrait one. */
+export const SCENE_LANDSCAPE_QUERY = '(orientation: landscape)';
+
+export interface ScenePhoto {
+  landscapeAvif: string;
+  landscapeWebp: string;
+  portraitAvif: string;
+  portraitWebp: string;
+}
+
+export interface SceneLayer {
+  className: string;
+  photo: ScenePhoto;
+}
+
+const scenePhoto = (name: string): ScenePhoto => ({
+  landscapeAvif: `${SCENE_DIR}/living-room-landscape-${name}.avif`,
+  landscapeWebp: `${SCENE_DIR}/living-room-landscape-${name}.webp`,
+  portraitAvif: `${SCENE_DIR}/living-room-portrait-${name}.avif`,
+  portraitWebp: `${SCENE_DIR}/living-room-portrait-${name}.webp`,
+});
+
+const ROOM_LIGHTS_OFF = scenePhoto('lights-off');
+const ROOM_LIGHTS_ON = scenePhoto('lights-on');
+
+/** Bottom to top: the dark room, the lit room revealed by a mask, and a glow of the lit room. */
+export const SCENE_LAYERS: readonly SceneLayer[] = [
+  { className: 'christmas-scene__layer--off', photo: ROOM_LIGHTS_OFF },
+  { className: 'christmas-scene__layer--lights', photo: ROOM_LIGHTS_ON },
+  { className: 'christmas-scene__layer--bloom', photo: ROOM_LIGHTS_ON },
+];
+
+export const BOKEH_PHOTO = {
+  avif: `${SCENE_DIR}/tree-bokeh-portrait.avif`,
+  webp: `${SCENE_DIR}/tree-bokeh-portrait.webp`,
+} as const;
+
+/** Time the light-up needs before the greeting opens; keep it in step with the --scene-* tokens. */
+export const SCENE_LIGHT_UP_MS = 2200;
