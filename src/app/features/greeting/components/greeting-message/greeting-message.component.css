@@ -9,8 +9,10 @@
 }
 
 .greeting-message__title {
-  font-size: clamp(2.75rem, 13vw, 5rem);
-  line-height: 1;
+  /* About 2x the message text, so long titles stay a heading instead of filling the screen. */
+  font-size: clamp(2rem, 8vw, 3.25rem);
+  line-height: 1.1;
+  text-wrap: balance;
 }
 
 .greeting-message__text {
