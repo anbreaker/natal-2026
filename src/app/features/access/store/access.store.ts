@@ -7,14 +7,16 @@ import {
 } from '@features/access/const/access.const';
 import { GreetingVaultService } from '@features/access/services/greeting-vault.service';
 import type { GreetingData } from '@features/greeting/models/greeting.model';
+import { isGreetingData } from '@features/greeting/utils/is-greeting-data';
 
 // sessionStorage is per tab and cleared when it closes: a reload keeps the greeting open
 // without leaving the decrypted text behind for good.
 function readStoredGreeting(): GreetingData | null {
   try {
     const stored = sessionStorage.getItem(ACCESS_SESSION_KEY);
+    const parsed: unknown = stored ? JSON.parse(stored) : null;
 
-    return stored ? (JSON.parse(stored) as GreetingData) : null;
+    return isGreetingData(parsed) ? parsed : null;
   } catch {
     return null;
   }

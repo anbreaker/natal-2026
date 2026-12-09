@@ -100,6 +100,19 @@ describe('AccessStore', () => {
     expect(createStore().greeting()).toBeNull();
   });
 
+  it.each([
+    ['an object without messages', { messageKey: 'greeting.defaultTitle' }],
+    ['a missing language', { ...TEST_GREETING, messages: { en: 'Hi', es: 'Hola' } }],
+    ['a value that is not an object', 'greeting'],
+  ])('should ignore a session entry with %s', (_case, stored) => {
+    sessionStorage.setItem(ACCESS_SESSION_KEY, JSON.stringify(stored));
+
+    const store = createStore();
+
+    expect(store.greeting()).toBeNull();
+    expect(store.isUnlocked()).toBe(false);
+  });
+
   it('should forget the greeting on lock', async () => {
     await stubGreetingHost();
     const store = createStore();
