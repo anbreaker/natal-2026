@@ -1,0 +1,157 @@
+.language-menu {
+  position: relative;
+}
+
+/* Three bars that fold into an X when the menu opens. */
+.language-menu__toggle {
+  align-items: center;
+  background: var(--color-button-ghost);
+  block-size: var(--touch-target);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3125rem;
+  inline-size: var(--touch-target);
+  justify-content: center;
+  padding: 0;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+.language-menu__bar {
+  background: var(--color-text);
+  block-size: 2px;
+  border-radius: 1px;
+  inline-size: 1.125rem;
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+}
+
+.language-menu--open .language-menu__bar:nth-child(1) {
+  transform: translateY(0.4375rem) rotate(45deg);
+}
+
+.language-menu--open .language-menu__bar:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.language-menu--open .language-menu__bar:nth-child(3) {
+  transform: translateY(-0.4375rem) rotate(-45deg);
+}
+
+/* Phone panel: hidden (and out of the tab order) until the menu opens. */
+.language-menu__list {
+  background: var(--color-scrim);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  inset-block-start: calc(100% + var(--space-2));
+  inset-inline-end: 0;
+  list-style: none;
+  margin: 0;
+  min-inline-size: 11rem;
+  opacity: 0;
+  padding: var(--space-1);
+  position: absolute;
+  transform: translateY(-0.5rem) scale(0.96);
+  transform-origin: top right;
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out),
+    visibility 0s linear var(--duration-base);
+  visibility: hidden;
+}
+
+.language-menu--open .language-menu__list {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+  visibility: visible;
+}
+
+.language-menu__option {
+  align-items: center;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  display: flex;
+  gap: var(--space-3);
+  inline-size: 100%;
+  min-block-size: var(--touch-target);
+  padding-inline: var(--space-3);
+  text-align: start;
+  transition: color var(--duration-fast) var(--ease-out);
+
+  &:hover {
+    color: var(--color-text);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+  }
+
+  &[aria-current='true'] {
+    color: var(--color-accent);
+  }
+}
+
+.language-menu__code {
+  font-size: 0.75rem;
+  font-weight: 600;
+  inline-size: 1.5rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* Desktop: no menu button, just a quiet row of language codes. */
+@media (min-width: 1024px) {
+  .language-menu__toggle,
+  .language-menu__name {
+    display: none;
+  }
+
+  .language-menu__list,
+  .language-menu--open .language-menu__list {
+    background: none;
+    border: 0;
+    flex-direction: row;
+    gap: var(--space-1);
+    min-inline-size: 0;
+    opacity: 1;
+    padding: 0;
+    position: static;
+    transform: none;
+    transition: none;
+    visibility: visible;
+  }
+
+  .language-menu__option {
+    gap: 0;
+    padding-inline: var(--space-2);
+  }
+
+  .language-menu__code {
+    inline-size: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .language-menu__bar,
+  .language-menu__list,
+  .language-menu__option {
+    transition: none;
+  }
+}

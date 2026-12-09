@@ -16,5 +16,9 @@
   "greeting": {
     "close": "Apagar as luzes",
     "defaultTitle": "Feliz Natal"
+  },
+  "language": {
+    "label": "Idioma",
+    "toggle": "Mudar o idioma"
   }
 }

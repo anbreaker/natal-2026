@@ -16,5 +16,9 @@
   "greeting": {
     "close": "Turn off the lights",
     "defaultTitle": "Merry Christmas"
+  },
+  "language": {
+    "label": "Language",
+    "toggle": "Change language"
   }
 }

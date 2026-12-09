@@ -4,10 +4,26 @@
   min-height: 100dvh;
 }
 
-/* Discreet signature in the top corner, above every page and its scene. */
+/* Discreet signature: top-left on phones, bottom-right on desktop, never under the language menu. */
 .app__brand {
   inset-block-start: var(--space-2);
-  inset-inline-end: calc(var(--gutter) - var(--space-1));
+  inset-inline-start: calc(var(--gutter) - var(--space-1));
   position: fixed;
   z-index: 1;
+}
+
+.app__language {
+  inset-block-start: var(--space-2);
+  inset-inline-end: calc(var(--gutter) - var(--space-2));
+  position: fixed;
+  z-index: 2;
+}
+
+@media (min-width: 1024px) {
+  .app__brand {
+    inset-block-end: var(--space-3);
+    inset-block-start: auto;
+    inset-inline-end: calc(var(--gutter) - var(--space-1));
+    inset-inline-start: auto;
+  }
 }
