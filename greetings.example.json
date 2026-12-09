@@ -1,0 +1,15 @@
+{
+  "recipients": [
+    {
+      "greeting": {
+        "messageKey": "greeting.defaultTitle",
+        "messages": {
+          "en": "Hi Alex! Merry Christmas and a wonderful 2027.",
+          "es": "¡Hola Alex! Feliz Navidad y un 2027 maravilloso.",
+          "pt": "Olá Alex! Feliz Natal e um 2027 maravilhoso."
+        }
+      },
+      "name": "Alex"
+    }
+  ]
+}
