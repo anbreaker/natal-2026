@@ -1,6 +1,15 @@
 {
-  "home": {
-    "subtitle": "Something new is on its way. Come back soon.",
-    "title": "Merry Christmas 2026"
+  "access": {
+    "codeLabel": "Your code",
+    "codePlaceholder": "word-word-word-word-word",
+    "invalid": "That code does not open any greeting. Check it and try again.",
+    "submit": "Open my greeting",
+    "subtitle": "Enter the code you received to open your greeting.",
+    "title": "Merry Christmas 2026",
+    "unlocking": "Opening…"
+  },
+  "greeting": {
+    "close": "Close greeting",
+    "defaultTitle": "Merry Christmas"
   }
 }

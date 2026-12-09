@@ -1,6 +1,15 @@
 {
-  "home": {
-    "subtitle": "Algo nuevo se está preparando. Vuelve pronto.",
-    "title": "Feliz Navidad 2026"
+  "access": {
+    "codeLabel": "Tu código",
+    "codePlaceholder": "palabra-palabra-palabra-palabra-palabra",
+    "invalid": "Ese código no abre ningún saludo. Revísalo e inténtalo de nuevo.",
+    "submit": "Abrir mi saludo",
+    "subtitle": "Escribe el código que te llegó para abrir tu saludo.",
+    "title": "Feliz Navidad 2026",
+    "unlocking": "Abriendo…"
+  },
+  "greeting": {
+    "close": "Cerrar saludo",
+    "defaultTitle": "Feliz Navidad"
   }
 }

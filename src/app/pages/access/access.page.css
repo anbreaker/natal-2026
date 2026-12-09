@@ -1,19 +1,19 @@
-.home {
+.access {
   align-items: center;
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-4);
   justify-content: center;
   padding: var(--space-5) var(--gutter);
   text-align: center;
 }
 
-.home__title {
+.access__title {
   color: var(--color-accent);
   font-size: clamp(2.5rem, 10vw, 5rem);
 }
 
-.home__subtitle {
+.access__subtitle {
   color: var(--color-text-muted);
 }
