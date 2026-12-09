@@ -1,4 +1,10 @@
 <article class="greeting-message" *transloco="let t">
   <h1 class="greeting-message__title">{{ personalTitle() ?? t(greeting().messageKey) }}</h1>
   <p class="greeting-message__text">{{ message() }}</p>
+  @if (greeting().signature; as signature) {
+    <p class="greeting-message__signature">
+      {{ signature }}
+      <app-rootdevs-link />
+    </p>
+  }
 </article>

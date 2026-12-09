@@ -39,4 +39,31 @@ describe('GreetingMessageComponent', () => {
   it('should fall back to the shared title when the greeting has none', async () => {
     expect(await renderTitle(GREETING, 'es')).toBe('Feliz Navidad');
   });
+
+  it('should sign the greeting with a link to rootdevs when it has a signature', async () => {
+    TestBed.configureTestingModule({ imports: [realTranslations()] });
+    const fixture = TestBed.createComponent(GreetingMessageComponent);
+    fixture.componentRef.setInput('greeting', { ...GREETING, signature: 'Francisco Javier' });
+    await fixture.whenStable();
+    const view = fixture.nativeElement as HTMLElement;
+    const link = view.querySelector('.greeting-message__signature a');
+
+    expect(view.querySelector('.greeting-message__signature')?.textContent?.trim()).toBe(
+      'Francisco Javier'
+    );
+    expect(link?.getAttribute('href')).toBe('https://rootdevs.es');
+    expect(link?.getAttribute('rel')).toBe('noopener noreferrer');
+    expect(link?.getAttribute('target')).toBe('_blank');
+  });
+
+  it('should leave the greeting unsigned when it has no signature', async () => {
+    TestBed.configureTestingModule({ imports: [realTranslations()] });
+    const fixture = TestBed.createComponent(GreetingMessageComponent);
+    fixture.componentRef.setInput('greeting', GREETING);
+    await fixture.whenStable();
+
+    expect(
+      (fixture.nativeElement as HTMLElement).querySelector('.greeting-message__signature')
+    ).toBeNull();
+  });
 });
