@@ -55,25 +55,20 @@
   inline-size: min(100%, 28rem);
 }
 
-/* A quiet text link: the code stays the main way in. */
+/* A text link that catches the light now and then: the code stays the main way in. */
 .access__no-code {
+  align-items: center;
   align-self: center;
   background: none;
   border: 0;
   border-radius: var(--radius-md);
-  color: var(--color-text-muted);
+  color: var(--color-accent-hover);
   cursor: pointer;
+  display: inline-flex;
   font-size: 0.9375rem;
+  gap: var(--space-1);
   min-block-size: var(--touch-target);
-  padding-inline: var(--space-2);
-  text-decoration: underline;
-  text-decoration-color: var(--color-border);
-  text-underline-offset: 0.25em;
-  transition: color var(--duration-fast) var(--ease-out);
-
-  &:hover {
-    color: var(--color-accent-hover);
-  }
+  padding-inline: var(--space-1);
 
   &:focus-visible {
     outline: 2px solid var(--color-accent);
@@ -86,16 +81,120 @@
   }
 }
 
-.access__kicker {
+/* A halo of light that runs through the letters, left to right. */
+.access__no-code-label {
+  animation: access-halo var(--duration-glint) var(--ease-in-out) var(--glint-delay) infinite;
+  background-image: linear-gradient(
+    100deg,
+    var(--color-text-muted) 42%,
+    var(--color-glint) 50%,
+    var(--color-text-muted) 58%
+  );
+  background-position: 100% 0;
+  background-size: 300% 100%;
+  text-decoration: underline;
+  text-decoration-color: var(--color-border);
+  text-underline-offset: 0.25em;
+  white-space: nowrap;
+
+  @supports (background-clip: text) {
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.access__no-code:hover .access__no-code-label,
+.access__no-code:focus-visible .access__no-code-label {
+  text-decoration-color: var(--color-accent);
+}
+
+@keyframes access-halo {
+  0% {
+    background-position: 100% 0;
+  }
+
+  /* The light takes the first 40% of the cycle; the rest stays quiet. */
+  40%,
+  100% {
+    background-position: 0% 0;
+  }
+}
+
+/* Shooting star the halo ends on: its lights come on along the tail, then the star flares. */
+.access__comet {
+  block-size: 1.5em;
   color: var(--color-accent);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  flex: none;
+  inline-size: 2.5em;
+  overflow: visible;
+}
+
+.access__comet-tail {
+  opacity: 0.55;
+}
+
+.access__comet-star {
+  animation: access-star var(--duration-glint) var(--ease-out) var(--glint-delay) infinite;
+  fill: currentColor;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.access__comet-light {
+  animation: access-light var(--duration-glint) var(--ease-out)
+    calc(var(--glint-delay) + var(--light) * var(--glint-light-step)) infinite;
+  fill: var(--color-glint);
+  opacity: 0.25;
+}
+
+@keyframes access-light {
+  0%,
+  32% {
+    opacity: 0.25;
+  }
+
+  38% {
+    opacity: 1;
+  }
+
+  56%,
+  100% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes access-star {
+  0%,
+  38% {
+    filter: none;
+    transform: scale(1);
+  }
+
+  46% {
+    filter: drop-shadow(0 0 0.15em var(--color-glint))
+      drop-shadow(0 0 0.4em var(--color-flash-glow));
+    transform: scale(1.25);
+  }
+
+  62%,
+  100% {
+    filter: none;
+    transform: scale(1);
+  }
 }
 
 .access__title {
   font-size: clamp(2.375rem, 10vw, 3.5rem);
+}
+
+@media (min-width: 768px) {
+  .access__no-code {
+    padding-inline: var(--space-2);
+  }
+
+  .access__comet {
+    inline-size: 3em;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -119,8 +218,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .access__no-code {
-    transition: none;
+  .access__no-code-label,
+  .access__comet-star,
+  .access__comet-light {
+    animation: none;
   }
 
   .access--lit .access__content {
