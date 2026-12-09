@@ -1,0 +1,16 @@
+/*
+ * Route changes go through the View Transitions API (`withViewTransitions` in app.config.ts).
+ * Placeholder: a plain crossfade timed by the motion tokens until the 2026 concept is defined.
+ */
+::view-transition-group(*) {
+  animation-duration: var(--duration-slow);
+  animation-timing-function: var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
