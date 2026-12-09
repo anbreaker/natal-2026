@@ -65,6 +65,8 @@
   --greeting-line-delay: 0.3s;
   --greeting-line-stagger: 0.12s;
   --greeting-line-duration: 0.6s;
+  --greeting-text-fade-range: 6rem;
+  --greeting-text-fade-size: 5rem;
 
   color-scheme: dark;
 }
