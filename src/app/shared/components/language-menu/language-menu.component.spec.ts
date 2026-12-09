@@ -114,6 +114,9 @@ describe('LanguageMenuComponent', () => {
     await vi.waitFor(() => expect(document.documentElement.lang).toBe('pt'));
 
     expect(startViewTransition).toHaveBeenCalledTimes(1);
+    await vi.waitFor(() =>
+      expect(document.documentElement.classList.contains('is-switching-language')).toBe(false)
+    );
     expect(TestBed.inject(LanguageStore).currentLang()).toBe('pt');
     Reflect.deleteProperty(document, 'startViewTransition');
   });

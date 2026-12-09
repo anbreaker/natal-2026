@@ -1,10 +1,44 @@
 /*
- * Route changes go through the View Transitions API (`withViewTransitions` in app.config.ts).
- * Placeholder: a plain crossfade timed by the motion tokens until the 2026 concept is defined.
+ * Route changes go through the View Transitions API (`withViewTransitions` in app.config.ts):
+ * a slow crossfade from the lit room to the greeting.
  */
 ::view-transition-group(*) {
-  animation-duration: var(--duration-slow);
+  animation-duration: var(--duration-page);
   animation-timing-function: var(--ease-out);
+}
+
+/*
+ * Page changes read as a focus pull rather than a cut: the old page blurs and dims until its
+ * lights turn into bokeh, then the new page fades in still blurred and sharpens. Plain opacity
+ * blending (not the default plus-lighter) keeps the bright room from flashing over the dark page.
+ */
+@keyframes page-out {
+  to {
+    filter: blur(var(--page-blur)) brightness(0.4);
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    filter: blur(var(--page-blur));
+    opacity: 0;
+  }
+}
+
+:root:not(.is-switching-language)::view-transition-old(root) {
+  animation: page-out var(--duration-page) var(--ease-in-out) both;
+  mix-blend-mode: normal;
+}
+
+:root:not(.is-switching-language)::view-transition-new(root) {
+  animation: page-in var(--duration-page) var(--ease-out) var(--page-in-delay) both;
+  mix-blend-mode: normal;
+}
+
+/* A language switch only swaps text, so it fades faster than a page change (see LanguageStore). */
+.is-switching-language::view-transition-group(*) {
+  animation-duration: var(--duration-slow);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -10,6 +10,9 @@ import {
 } from '@core/const/lang.const';
 import { prefersReducedMotion } from '@shared/utils/motion';
 
+/** Marks a language crossfade so `view-transitions.css` can time it apart from page changes. */
+const LANGUAGE_TRANSITION_CLASS = 'is-switching-language';
+
 function isSupportedLang(value: string | null): value is SupportedLang {
   return SUPPORTED_LANGS.some((lang) => lang === value);
 }
@@ -52,9 +55,11 @@ export class LanguageStore {
     } else {
       // The ready promise rejects when the browser skips the transition (hidden tab); the language
       // still changes, so there is nothing to report.
-      document
-        .startViewTransition(() => this.switchWithCrossfade(lang))
-        .ready.catch(() => undefined);
+      const root = document.documentElement;
+      root.classList.add(LANGUAGE_TRANSITION_CLASS);
+      const transition = document.startViewTransition(() => this.switchWithCrossfade(lang));
+      transition.ready.catch(() => undefined);
+      void transition.finished.finally(() => root.classList.remove(LANGUAGE_TRANSITION_CLASS));
     }
 
     try {
