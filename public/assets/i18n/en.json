@@ -4,6 +4,7 @@
     "codePlaceholder": "Type your secret code here",
     "empty": "Type your code to continue.",
     "invalid": "That code does not open any greeting. Check it and try again.",
+    "noCode": "No code? See the greeting",
     "submit": "Light up the tree",
     "title": "Someone made something for you",
     "unlocking": "Opening…"

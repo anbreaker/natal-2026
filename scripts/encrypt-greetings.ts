@@ -16,6 +16,7 @@ import {
   GREETING_FILE_EXTENSION,
   GREETING_KDF,
   GREETINGS_DIR,
+  PUBLIC_GREETING_CODE,
 } from '../src/app/features/access/const/access.const.ts';
 import {
   deriveGreetingSecrets,
@@ -141,7 +142,14 @@ export const encryptGreetingsFile = async ({
     )
   );
 
-  return recipients.map(({ code, name }) => `${name}: ${code}`).join('\n');
+  const lines = recipients.map(({ code, name }) => `${name}: ${code}`);
+  if (!recipients.some(({ code }) => code === PUBLIC_GREETING_CODE)) {
+    lines.push(
+      `Warning: no greeting uses the public code "${PUBLIC_GREETING_CODE}", so the "no code" link opens nothing.`
+    );
+  }
+
+  return lines.join('\n');
 };
 
 if (import.meta.main) {

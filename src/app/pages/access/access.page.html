@@ -6,6 +6,16 @@
       <p class="access__kicker">{{ t('brand.kicker') }}</p>
       <h1 class="access__title">{{ t('access.title') }}</h1>
     </header>
-    <app-code-form [status]="store.status()" (codeSubmitted)="openGreeting($event)" />
+    <div class="access__actions">
+      <app-code-form [status]="store.status()" (codeSubmitted)="openGreeting($event)" />
+      <button
+        class="access__no-code"
+        type="button"
+        [disabled]="isUnlocking()"
+        (click)="openGreeting(publicGreetingCode)"
+      >
+        {{ t('access.noCode') }}
+      </button>
+    </div>
   </div>
 </main>

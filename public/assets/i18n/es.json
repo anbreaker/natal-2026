@@ -4,6 +4,7 @@
     "codePlaceholder": "Escribe aquí tu código secreto",
     "empty": "Escribe tu código para continuar.",
     "invalid": "Ese código no abre ningún saludo. Revísalo e inténtalo de nuevo.",
+    "noCode": "¿No tienes código? Ver la felicitación",
     "submit": "Encender el árbol",
     "title": "Alguien ha preparado algo para ti",
     "unlocking": "Abriendo…"

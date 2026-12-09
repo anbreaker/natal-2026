@@ -1,6 +1,7 @@
 {
   "recipients": [
     {
+      "code": "feliz-navidad-para-todos-vosotros",
       "greeting": {
         "messageKey": "greeting.defaultTitle",
         "messages": {

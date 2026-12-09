@@ -1,9 +1,17 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  inject,
+  signal,
+} from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 
 import { ROUTE_PATHS } from '@core/const/routes.const';
 import { CodeFormComponent } from '@features/access/components/code-form/code-form.component';
+import { ACCESS_STATUS, PUBLIC_GREETING_CODE } from '@features/access/const/access.const';
 import { AccessStore } from '@features/access/store/access.store';
 import { ChristmasSceneComponent } from '@features/scene/components/christmas-scene/christmas-scene.component';
 import { LIGHT_UP_MS } from '@features/scene/const/scene-timing.token';
@@ -22,6 +30,8 @@ export class AccessPageComponent {
   protected readonly store = inject(AccessStore);
 
   protected readonly isLit = signal(false);
+  protected readonly isUnlocking = computed(() => this.store.status() === ACCESS_STATUS.unlocking);
+  protected readonly publicGreetingCode = PUBLIC_GREETING_CODE;
 
   protected async openGreeting(code: string): Promise<void> {
     if (!(await this.store.unlock(code))) return;
