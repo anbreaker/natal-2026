@@ -1,34 +1,505 @@
-# Natal 2026
+# 🎄 Natal 2026
 
-Interactive Christmas greeting for 2026. Each recipient enters a personal code and sees an animated, personalized greeting in Spanish, English or Portuguese.
+<p align="center">
+  <b>Angular 22 · Signals · View Transitions · WebCrypto · Native CSS · Vite</b><br/>
+  <i>A personalized, animated Christmas greeting that each recipient opens with a personal code</i>
+</p>
 
-## Stack
+---
 
-Angular 22 (zoneless, signals) · Vite 8 · Vitest 4 · Transloco · native CSS · View Transitions API.
+<p align="center">
+  <img src="https://img.shields.io/badge/Angular-22-red?logo=angular" />
+  <img src="https://img.shields.io/badge/TypeScript-6.0-blue?logo=typescript" />
+  <img src="https://img.shields.io/badge/Vite-8-purple?logo=vite" />
+  <img src="https://img.shields.io/badge/CSS-Native%20nesting-pink?logo=css3" />
+  <img src="https://img.shields.io/badge/Signals-First-green" />
+  <img src="https://img.shields.io/badge/i18n-ES%20%7C%20EN%20%7C%20PT-orange" />
+</p>
 
-## Getting started
+<p align="center">
+  <a href="https://github.com/Gentleman-Programming/gentle-ai">
+    <img width="220" src="https://raw.githubusercontent.com/Gentleman-Programming/gentle-ai/main/docs/assets/brand/built-with-gentle-ai.png" alt="Built with Gentle-AI" />
+  </a>
+</p>
 
-Requires Node `>=22.19` (see `.nvmrc`).
+---
 
-```bash
-npm install
-npm run dev
+The 2026 edition of a Christmas greeting for friends and family. Each recipient types a personal code and the page lights up into their own message. Greetings are encrypted in the repository and decrypted in the browser, with no backend and no running costs. Built with Angular 22: standalone components, Signals, zoneless change detection, native CSS, View Transitions, Vite and Transloco-based i18n. Trilingual: Spanish (default), English (US) and Portuguese (PT).
+
+## 🇬🇧 English
+
+### 🧭 Overview
+
+> Status: the encrypted code access works end to end. The visual concept ("Christmas Eve lights up": a realistic living room whose tree lights switch on when the code opens) is designed and comes next, followed by deployment.
+
+- **A code opens the greeting**: five words such as `reno-faro-canela-siete-luna`. Case, accents and separators are ignored.
+- **Encrypted, no backend**: the repository and the deployed site only hold ciphertext. Without the code, a greeting file reveals nothing.
+- **One tab, one session**: the opened greeting survives a reload but is forgotten when the tab closes or the visitor closes it.
+- **Language from the browser**: Spanish, English (US) or Portuguese (PT), with Spanish as the fallback. Every greeting is written in all three.
+- **Motion with care**: View Transitions between pages, all off under `prefers-reduced-motion`.
+
+### 🤖 How this project is built
+
+It is developed with AI coding agents using Organic-Driven Development with [gentle-ai](https://github.com/Gentleman-Programming/gentle-ai) and [Engram](https://github.com/Gentleman-Programming/engram) as persistent memory. Small changes stay light, substantial work gets a tracked task list (`odd/`, not versioned), and a human directs the work and reviews and merges every pull request. The scene images are generated with Gemini (Nano Banana).
+
+### 🧱 Current stack
+
+- Angular 22 (standalone, `OnPush`, signals, zoneless)
+- TypeScript 6.0 in strict mode
+- Native CSS (nesting, BEM, mobile-first), no preprocessor
+- Vite 8 + `@analogjs/vite-plugin-angular` as the only build tool
+- Web Crypto API (PBKDF2, HKDF, AES-GCM), in the browser and in Node
+- Transloco 8
+- Vitest 4 + JSDOM
+- ESLint 10 + `angular-eslint`
+- Prettier 3 + plugins for CSS order, attribute order and JSON keys
+
+### 🔐 Greetings and encryption
+
+1. Copy `greetings.example.json` to `greetings.local.json` and write one entry per greeting. `name` is a local label and is never published. `code` is optional.
+   - **A general greeting** for many people is one entry whose code you share with all of them. It shows the shared title ("Merry Christmas").
+   - **A personal greeting** is one entry per person with its own code. Add `titles` (all three languages) to greet them by name, for example "Merry Christmas, Ana". The title is encrypted with the message.
+2. Run `npm run greetings:encrypt`. It prints `name: code` for each recipient. It generates a code for every recipient without one and writes it back to the source, so codes stay stable across runs.
+3. Commit `public/assets/greetings/` (ciphertext only) and hand each code out privately.
+
+How it works: the code is normalized and stretched with PBKDF2-SHA-256 (600,000 iterations) into one 256-bit secret. HKDF splits it into the AES-GCM key and the public file name, so the browser fetches `<file name>.json` and decrypts it. A wrong code and a missing file look the same. The settings live in `src/app/features/access/const/access.const.ts`, and changing them invalidates every published greeting.
+
+What it protects, and what it does not:
+
+- Generated codes are five different words from a list of 256 (about 40 bits). Hand-written codes need five different words of three or more letters.
+- Every guess costs the attacker the same 600,000 iterations it costs a visitor, offline and without limits.
+- All greetings share one salt, so a single guess is tested against every published file at once. With more recipients, opening _some_ greeting gets cheaper.
+- That is plenty for a Christmas greeting. Do not use it for real secrets.
+
+`*.local.json` is git-ignored: **never commit `greetings.local.json`**, it holds the plaintext and the codes. Every run rebuilds `public/assets/greetings/` from scratch, so removed recipients disappear.
+
+### 🏗️ Architecture
+
+Screaming architecture: folders are named after the business domain, not after a technical layer.
+
+```sh
+src/
+├── app/
+│   ├── core/        # const, services, store, utils (app-wide singletons)
+│   ├── features/    # access (code, encryption, guard), greeting
+│   ├── pages/       # routed screens: access, greeting
+│   └── shared/      # domain-agnostic components and testing helpers
+├── environments/
+└── styles/
+scripts/             # encrypt-greetings (runs on plain Node)
+public/assets/
+├── greetings/       # ciphertext only
+├── i18n/
+└── images/
 ```
 
-The app runs at `http://localhost:4200/`.
+Path aliases: `@core`, `@features`, `@pages`, `@shared`, `@environments`, `@assets`, `@styles`.
 
-## Scripts
+### 🧠 Project best practices
 
-| Script | What it does |
-| --- | --- |
-| `npm run dev` | Dev server with HMR |
-| `npm run build` | Production build into `dist/` |
-| `npm test` | Unit tests (Vitest) |
-| `npm run test:watch` | Tests in watch mode |
-| `npm run lint` / `lint:fix` | ESLint for code, templates and JSON |
-| `npm run format` | Prettier |
-| `npm run commit:validate -- "<msg>"` | Checks a Conventional Commit message |
+- Code, comments and commits are written in English.
+- Every component is standalone, uses `ChangeDetectionStrategy.OnPush`, `templateUrl` and `styleUrl`; no barrels.
+- `inject()` instead of constructor injection, `input()` / `output()` signals, `@if` / `@for` control flow.
+- No magic strings: repeated literals live in `*.const.ts` files; typed dictionaries replace `if`/`switch` chains.
+- `any` is avoided; ESLint treats it as an error outside tests.
 
-## Conventions
+See [AGENTS.md](./AGENTS.md) for the full conventions.
 
-See [AGENTS.md](./AGENTS.md).
+### 📜 Scripts
+
+```bash
+# Install dependencies
+npm install
+
+# Local development
+npm start                  # http://localhost:4200
+
+# Tests
+npm test
+npm run test:watch
+npm run test:ui
+
+# Quality
+npm run lint
+npm run lint:fix
+npm run format
+npm run typecheck:scripts
+
+# Greetings
+npm run greetings:encrypt
+
+# Build and preview
+npm run build              # production build into dist/
+npm run preview
+```
+
+### ⚙️ Environment requirements
+
+- Node.js `>= 22.19.0` (`.nvmrc` pins the version used in development)
+- npm `>= 10.9.3`
+
+### 🧪 Testing and quality
+
+- Vitest runs in a `jsdom` environment, with Node's Web Crypto for the encryption tests.
+- ESLint validates TypeScript, Angular HTML templates and JSON files.
+- A parity test keeps the three translation files on the same keys.
+
+### 🌍 i18n
+
+- Translations live in `public/assets/i18n` (`es`, `en`, `pt`). Spanish is the default and the fallback.
+- The language comes from the visitor's earlier choice, then from the browser.
+- Dates, numbers and plurals use `Intl` with `es-ES`, `en-US` and `pt-PT`.
+
+### 🚀 Deployment
+
+Not deployed yet. It will be a static site on a free plan.
+
+### 🧾 Commit convention
+
+Conventional Commits, max 50 characters:
+
+```sh
+<type>(<scope>): <description>
+```
+
+Allowed types: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`, `perf`, `ci`, `build`, `revert`.
+
+```sh
+feat(access): port code access flow
+fix(access): ignore malformed session entries
+docs(readme): make the readme trilingual
+```
+
+### 🌿 Branching
+
+The repository follows Gitflow:
+
+```sh
+main       <- production
+develop    <- integration (default branch, pull requests go here)
+feature/*  <- new features
+release/*  <- release preparation
+hotfix/*   <- urgent fixes
+```
+
+---
+
+## 🇪🇸 Español
+
+### 🧭 Resumen
+
+> Estado: el acceso con código cifrado funciona de punta a punta. El concepto visual («Nochebuena se enciende»: un salón realista cuyo árbol se ilumina al abrir el código) está diseñado y es lo siguiente, seguido del despliegue.
+
+- **Un código abre el saludo**: cinco palabras como `reno-faro-canela-siete-luna`. Se ignoran mayúsculas, tildes y separadores.
+- **Cifrado y sin backend**: el repositorio y la web publicada solo contienen texto cifrado. Sin el código, un archivo de saludo no revela nada.
+- **Una pestaña, una sesión**: el saludo abierto sobrevive a una recarga, pero se olvida al cerrar la pestaña o al cerrarlo.
+- **Idioma del navegador**: castellano, inglés (EE. UU.) o portugués (PT), con el castellano como respaldo. Cada saludo se escribe en los tres.
+- **Movimiento con cuidado**: View Transitions entre páginas, todo desactivado con `prefers-reduced-motion`.
+
+### 🤖 Cómo se construye este proyecto
+
+Se desarrolla con agentes de IA usando Organic-Driven Development con [gentle-ai](https://github.com/Gentleman-Programming/gentle-ai) y [Engram](https://github.com/Gentleman-Programming/engram) como memoria persistente. Los cambios pequeños se mantienen ligeros, el trabajo sustancial lleva una lista de tareas (`odd/`, sin versionar) y una persona dirige el trabajo y revisa y fusiona cada pull request. Las imágenes de la escena están generadas con Gemini (Nano Banana).
+
+### 🧱 Stack actual
+
+- Angular 22 (standalone, `OnPush`, signals, zoneless)
+- TypeScript 6.0 en modo estricto
+- CSS nativo (nesting, BEM, mobile-first), sin preprocesador
+- Vite 8 + `@analogjs/vite-plugin-angular` como única herramienta de build
+- Web Crypto API (PBKDF2, HKDF, AES-GCM), en el navegador y en Node
+- Transloco 8
+- Vitest 4 + JSDOM
+- ESLint 10 + `angular-eslint`
+- Prettier 3 + plugins para el orden de CSS, de atributos y de claves JSON
+
+### 🔐 Saludos y cifrado
+
+1. Copia `greetings.example.json` a `greetings.local.json` y escribe una entrada por saludo. `name` es una etiqueta local y nunca se publica. `code` es opcional.
+   - **Un saludo general** para mucha gente es una entrada cuyo código compartes con todos. Muestra el título común («Feliz Navidad»).
+   - **Un saludo personal** es una entrada por persona con su propio código. Añade `titles` (los tres idiomas) para saludarla por su nombre, por ejemplo «Feliz Navidad, Ana». El título se cifra junto con el mensaje.
+2. Ejecuta `npm run greetings:encrypt`. Muestra `nombre: código` por cada destinatario. Genera un código para quien no tenga y lo guarda en el origen, así los códigos no cambian entre ejecuciones.
+3. Commitea `public/assets/greetings/` (solo texto cifrado) y entrega cada código en privado.
+
+Cómo funciona: el código se normaliza y se estira con PBKDF2-SHA-256 (600 000 iteraciones) hasta un secreto de 256 bits. HKDF lo divide en la clave AES-GCM y el nombre público del archivo, así el navegador descarga `<nombre>.json` y lo descifra. Un código erróneo y un archivo inexistente se ven igual. La configuración está en `src/app/features/access/const/access.const.ts`, y cambiarla invalida todos los saludos publicados.
+
+Qué protege y qué no:
+
+- Los códigos generados son cinco palabras distintas de una lista de 256 (unos 40 bits). Los escritos a mano necesitan cinco palabras distintas de tres letras o más.
+- Cada intento le cuesta al atacante las mismas 600 000 iteraciones que a un visitante, sin conexión y sin límites.
+- Todos los saludos comparten la sal, así que un intento se prueba contra todos los archivos a la vez. Con más destinatarios, abrir _algún_ saludo sale más barato.
+- Es más que suficiente para un saludo navideño. No lo uses para secretos reales.
+
+`*.local.json` está ignorado por git: **nunca commitees `greetings.local.json`**, contiene los textos y los códigos. Cada ejecución reconstruye `public/assets/greetings/` desde cero, así que los destinatarios eliminados desaparecen.
+
+### 🏗️ Arquitectura
+
+Screaming architecture: las carpetas se nombran por el dominio de negocio, no por una capa técnica.
+
+```sh
+src/
+├── app/
+│   ├── core/        # const, services, store, utils (singletons de toda la app)
+│   ├── features/    # access (código, cifrado, guard), greeting
+│   ├── pages/       # pantallas con ruta: access, greeting
+│   └── shared/      # componentes agnósticos del dominio y utilidades de test
+├── environments/
+└── styles/
+scripts/             # encrypt-greetings (se ejecuta con Node)
+public/assets/
+├── greetings/       # solo texto cifrado
+├── i18n/
+└── images/
+```
+
+Alias de rutas: `@core`, `@features`, `@pages`, `@shared`, `@environments`, `@assets`, `@styles`.
+
+### 🧠 Buenas prácticas del proyecto
+
+- El código, los comentarios y los commits se escriben en inglés.
+- Todos los componentes son standalone, usan `ChangeDetectionStrategy.OnPush`, `templateUrl` y `styleUrl`; sin barrels.
+- `inject()` en lugar de inyección por constructor, signals `input()` / `output()`, control flow `@if` / `@for`.
+- Sin strings mágicos: los literales repetidos viven en archivos `*.const.ts`; los diccionarios tipados sustituyen a cadenas de `if`/`switch`.
+- Se evita `any`; ESLint lo trata como error fuera de los tests.
+
+Las convenciones completas están en [AGENTS.md](./AGENTS.md).
+
+### 📜 Scripts
+
+```bash
+# Instalar dependencias
+npm install
+
+# Desarrollo local
+npm start                  # http://localhost:4200
+
+# Tests
+npm test
+npm run test:watch
+npm run test:ui
+
+# Calidad
+npm run lint
+npm run lint:fix
+npm run format
+npm run typecheck:scripts
+
+# Saludos
+npm run greetings:encrypt
+
+# Build y preview
+npm run build              # build de producción en dist/
+npm run preview
+```
+
+### ⚙️ Requisitos de entorno
+
+- Node.js `>= 22.19.0` (`.nvmrc` fija la versión usada en desarrollo)
+- npm `>= 10.9.3`
+
+### 🧪 Testing y calidad
+
+- Vitest corre en un entorno `jsdom`, con el Web Crypto de Node para los tests de cifrado.
+- ESLint valida TypeScript, las plantillas HTML de Angular y los archivos JSON.
+- Un test de paridad mantiene los tres archivos de traducción con las mismas claves.
+
+### 🌍 i18n
+
+- Las traducciones están en `public/assets/i18n` (`es`, `en`, `pt`). El castellano es el idioma por defecto y el de respaldo.
+- El idioma sale de la elección previa del visitante y, si no la hay, del navegador.
+- Fechas, números y plurales usan `Intl` con `es-ES`, `en-US` y `pt-PT`.
+
+### 🚀 Despliegue
+
+Todavía no está desplegado. Será un sitio estático en un plan gratuito.
+
+### 🧾 Convención de commits
+
+Conventional Commits, máximo 50 caracteres:
+
+```sh
+<type>(<scope>): <description>
+```
+
+Tipos permitidos: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`, `perf`, `ci`, `build`, `revert`.
+
+```sh
+feat(access): port code access flow
+fix(access): ignore malformed session entries
+docs(readme): make the readme trilingual
+```
+
+### 🌿 Branching
+
+El repositorio sigue Gitflow:
+
+```sh
+main       <- producción
+develop    <- integración (rama por defecto, aquí van los pull requests)
+feature/*  <- nuevas funcionalidades
+release/*  <- preparación de versiones
+hotfix/*   <- correcciones urgentes
+```
+
+---
+
+## 🇵🇹 Português
+
+### 🧭 Resumo
+
+> Estado: o acesso com código cifrado funciona de ponta a ponta. O conceito visual («A Consoada acende-se»: uma sala realista cuja árvore se ilumina quando o código abre) está desenhado e é o passo seguinte, seguido do _deploy_.
+
+- **Um código abre a mensagem**: cinco palavras como `reno-faro-canela-siete-luna`. Maiúsculas, acentos e separadores são ignorados.
+- **Cifrado e sem _backend_**: o repositório e o site publicado só contêm texto cifrado. Sem o código, um ficheiro de mensagem não revela nada.
+- **Um separador, uma sessão**: a mensagem aberta sobrevive a um recarregamento, mas é esquecida ao fechar o separador ou ao fechá-la.
+- **Idioma do navegador**: espanhol, inglês (EUA) ou português (PT), com o espanhol como alternativa. Cada mensagem é escrita nos três.
+- **Movimento com cuidado**: _View Transitions_ entre páginas, tudo desativado com `prefers-reduced-motion`.
+
+### 🤖 Como este projeto é construído
+
+É desenvolvido com agentes de IA através de _Organic-Driven Development_ com o [gentle-ai](https://github.com/Gentleman-Programming/gentle-ai) e o [Engram](https://github.com/Gentleman-Programming/engram) como memória persistente. As alterações pequenas mantêm-se leves, o trabalho substancial tem uma lista de tarefas (`odd/`, não versionada) e uma pessoa dirige o trabalho e revê e faz _merge_ de cada _pull request_. As imagens da cena são geradas com o Gemini (Nano Banana).
+
+### 🧱 _Stack_ atual
+
+- Angular 22 (_standalone_, `OnPush`, _signals_, _zoneless_)
+- TypeScript 6.0 em modo estrito
+- CSS nativo (_nesting_, BEM, _mobile-first_), sem pré-processador
+- Vite 8 + `@analogjs/vite-plugin-angular` como única ferramenta de _build_
+- Web Crypto API (PBKDF2, HKDF, AES-GCM), no navegador e no Node
+- Transloco 8
+- Vitest 4 + JSDOM
+- ESLint 10 + `angular-eslint`
+- Prettier 3 + _plugins_ para a ordem de CSS, de atributos e de chaves JSON
+
+### 🔐 Mensagens e cifra
+
+1. Copia `greetings.example.json` para `greetings.local.json` e escreve uma entrada por mensagem. `name` é uma etiqueta local e nunca é publicada. `code` é opcional.
+   - **Uma mensagem geral** para muitas pessoas é uma entrada cujo código partilhas com todas. Mostra o título comum («Feliz Natal»).
+   - **Uma mensagem pessoal** é uma entrada por pessoa com o seu próprio código. Acrescenta `titles` (os três idiomas) para a cumprimentar pelo nome, por exemplo «Feliz Natal, Ana». O título é cifrado com a mensagem.
+2. Executa `npm run greetings:encrypt`. Mostra `nome: código` para cada destinatário. Gera um código para quem não tiver e guarda-o na origem, para que os códigos não mudem entre execuções.
+3. Faz _commit_ de `public/assets/greetings/` (só texto cifrado) e entrega cada código em privado.
+
+Como funciona: o código é normalizado e esticado com PBKDF2-SHA-256 (600 000 iterações) até um segredo de 256 bits. O HKDF divide-o na chave AES-GCM e no nome público do ficheiro, e o navegador descarrega `<nome>.json` e decifra-o. Um código errado e um ficheiro inexistente parecem iguais. A configuração está em `src/app/features/access/const/access.const.ts`, e alterá-la invalida todas as mensagens publicadas.
+
+O que protege e o que não protege:
+
+- Os códigos gerados são cinco palavras diferentes de uma lista de 256 (cerca de 40 bits). Os escritos à mão precisam de cinco palavras diferentes com três ou mais letras.
+- Cada tentativa custa ao atacante as mesmas 600 000 iterações que custa a um visitante, sem ligação e sem limites.
+- Todas as mensagens partilham o mesmo sal, por isso uma tentativa é testada contra todos os ficheiros ao mesmo tempo. Com mais destinatários, abrir _alguma_ mensagem fica mais barato.
+- É mais do que suficiente para uma mensagem de Natal. Não o uses para segredos reais.
+
+`*.local.json` é ignorado pelo git: **nunca faças _commit_ de `greetings.local.json`**, contém os textos e os códigos. Cada execução reconstrói `public/assets/greetings/` do zero, por isso os destinatários removidos desaparecem.
+
+### 🏗️ Arquitetura
+
+_Screaming architecture_: as pastas têm o nome do domínio de negócio, não de uma camada técnica.
+
+```sh
+src/
+├── app/
+│   ├── core/        # const, services, store, utils (singletons de toda a app)
+│   ├── features/    # access (código, cifra, guard), greeting
+│   ├── pages/       # ecrãs com rota: access, greeting
+│   └── shared/      # componentes agnósticos do domínio e utilitários de teste
+├── environments/
+└── styles/
+scripts/             # encrypt-greetings (corre com Node)
+public/assets/
+├── greetings/       # só texto cifrado
+├── i18n/
+└── images/
+```
+
+_Aliases_ de caminhos: `@core`, `@features`, `@pages`, `@shared`, `@environments`, `@assets`, `@styles`.
+
+### 🧠 Boas práticas do projeto
+
+- O código, os comentários e os _commits_ são escritos em inglês.
+- Todos os componentes são _standalone_, usam `ChangeDetectionStrategy.OnPush`, `templateUrl` e `styleUrl`; sem _barrels_.
+- `inject()` em vez de injeção por construtor, _signals_ `input()` / `output()`, _control flow_ `@if` / `@for`.
+- Sem _strings_ mágicas: os literais repetidos vivem em ficheiros `*.const.ts`; dicionários tipados substituem cadeias de `if`/`switch`.
+- Evita-se `any`; o ESLint trata-o como erro fora dos testes.
+
+As convenções completas estão em [AGENTS.md](./AGENTS.md).
+
+### 📜 _Scripts_
+
+```bash
+# Instalar dependências
+npm install
+
+# Desenvolvimento local
+npm start                  # http://localhost:4200
+
+# Testes
+npm test
+npm run test:watch
+npm run test:ui
+
+# Qualidade
+npm run lint
+npm run lint:fix
+npm run format
+npm run typecheck:scripts
+
+# Mensagens
+npm run greetings:encrypt
+
+# Build e preview
+npm run build              # build de produção em dist/
+npm run preview
+```
+
+### ⚙️ Requisitos de ambiente
+
+- Node.js `>= 22.19.0` (`.nvmrc` fixa a versão usada em desenvolvimento)
+- npm `>= 10.9.3`
+
+### 🧪 Testes e qualidade
+
+- O Vitest corre num ambiente `jsdom`, com o Web Crypto do Node para os testes de cifra.
+- O ESLint valida TypeScript, os _templates_ HTML do Angular e os ficheiros JSON.
+- Um teste de paridade mantém os três ficheiros de tradução com as mesmas chaves.
+
+### 🌍 i18n
+
+- As traduções estão em `public/assets/i18n` (`es`, `en`, `pt`). O espanhol é o idioma por omissão e a alternativa.
+- O idioma vem da escolha anterior do visitante e, se não existir, do navegador.
+- Datas, números e plurais usam `Intl` com `es-ES`, `en-US` e `pt-PT`.
+
+### 🚀 _Deploy_
+
+Ainda não está publicado. Será um site estático num plano gratuito.
+
+### 🧾 Convenção de _commits_
+
+_Conventional Commits_, no máximo 50 caracteres:
+
+```sh
+<type>(<scope>): <description>
+```
+
+Tipos permitidos: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`, `perf`, `ci`, `build`, `revert`.
+
+```sh
+feat(access): port code access flow
+fix(access): ignore malformed session entries
+docs(readme): make the readme trilingual
+```
+
+### 🌿 _Branching_
+
+O repositório segue o Gitflow:
+
+```sh
+main       <- produção
+develop    <- integração (ramo por omissão, os pull requests vão aqui)
+feature/*  <- novas funcionalidades
+release/*  <- preparação de versões
+hotfix/*   <- correções urgentes
+```
+
+---
+
+<p align="center">
+  Built with ⚡ Angular + ❤️ anbreaker
+</p>

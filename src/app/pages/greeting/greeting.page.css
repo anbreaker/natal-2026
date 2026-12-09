@@ -1,0 +1,126 @@
+.greeting-page {
+  flex: 1;
+  isolation: isolate;
+  min-block-size: 100dvh;
+  overflow: hidden;
+  position: relative;
+}
+
+.greeting-page__backdrop {
+  inset: 0;
+  position: absolute;
+}
+
+/* Rack focus: the lights start blurred and close, then settle into focus behind the words. */
+.greeting-page__photo {
+  animation: rack-focus var(--greeting-rack-duration) var(--ease-out) both;
+  block-size: 100%;
+  inline-size: 100%;
+  max-inline-size: none;
+  object-fit: cover;
+  object-position: 50% 35%;
+}
+
+.greeting-page__scrim {
+  background: linear-gradient(
+    var(--color-scrim-warm) 0%,
+    var(--color-scrim-warm-soft) 60%,
+    var(--color-scrim-warm) 100%
+  );
+  inset: 0;
+  position: absolute;
+}
+
+.greeting-page__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-block-size: 100dvh;
+  padding: var(--space-6) var(--gutter) var(--space-5);
+  position: relative;
+}
+
+.greeting-page__line {
+  animation: line-in var(--greeting-line-duration) var(--ease-out) var(--greeting-line-delay) both;
+}
+
+.greeting-page__line--2 {
+  animation-delay: calc(var(--greeting-line-delay) + var(--greeting-line-stagger));
+}
+
+.greeting-page__line--3 {
+  animation-delay: calc(var(--greeting-line-delay) + 2 * var(--greeting-line-stagger));
+}
+
+.greeting-page__kicker {
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.greeting-page__close {
+  background: var(--color-button-ghost);
+  border: 1px solid var(--color-text);
+  border-radius: var(--radius-pill);
+  color: var(--color-text);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 500;
+  margin-block-start: auto;
+  min-block-size: var(--control-height);
+  padding-inline: var(--space-5);
+  transition: background-color var(--duration-fast) var(--ease-out);
+
+  &:hover {
+    background: var(--color-scrim);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes rack-focus {
+  from {
+    filter: blur(6px);
+    transform: scale(1.12);
+  }
+}
+
+@keyframes line-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .greeting-page__scrim {
+    background: linear-gradient(
+      to right,
+      var(--color-scrim-warm) 0%,
+      var(--color-scrim-warm-soft) 50%,
+      transparent 100%
+    );
+  }
+
+  .greeting-page__content {
+    align-items: flex-start;
+    inline-size: calc(36rem + 2 * var(--gutter));
+    justify-content: center;
+  }
+
+  .greeting-page__close {
+    margin-block-start: var(--space-3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .greeting-page__photo,
+  .greeting-page__line {
+    animation: none;
+  }
+}

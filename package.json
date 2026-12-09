@@ -14,6 +14,8 @@
     "@angular/forms": "^22.1.7",
     "@angular/platform-browser": "^22.1.7",
     "@angular/router": "^22.1.7",
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
     "@jsverse/transloco": "^8.2.1",
     "rxjs": "~7.8.2",
     "tslib": "^2.3.0"
@@ -51,7 +53,8 @@
     "build": "vite build",
     "commit:validate": "node -e \"const msg = process.argv[1]; const ok = /^(feat|fix|docs|style|refactor|test|chore|perf|ci|build|revert)(\\(.+\\))?: .{1,50}$/.test(msg); process.exit(ok ? 0 : 1);\" --",
     "dev": "vite --mode dev --open",
-    "format": "prettier --write \"src/**/*.{ts,html,css}\" \"*.json\"",
+    "format": "prettier --write \"src/**/*.{ts,html,css}\" \"scripts/**/*.ts\" \"*.json\"",
+    "greetings:encrypt": "node scripts/encrypt-greetings.ts",
     "lint": "eslint \"src/**/*.{ts,html}\" && eslint \"*.json\" \"public/assets/i18n/*.json\"",
     "lint:fix": "eslint \"src/**/*.{ts,html}\" --fix && eslint \"*.json\" \"public/assets/i18n/*.json\" --fix",
     "ng": "ng",
@@ -60,6 +63,7 @@
     "test": "vitest run",
     "test:ui": "vitest --ui",
     "test:watch": "vitest",
+    "typecheck:scripts": "tsc -p tsconfig.scripts.json",
     "watch": "vite build --watch"
   },
   "type": "module",

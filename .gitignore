@@ -18,6 +18,9 @@ package-lock.json
 !.env.example
 .envrc
 
+# Greetings in plaintext and their codes: only the encrypted output is published
+*.local.json
+
 # Private keys and certificates
 *.pem
 *.key

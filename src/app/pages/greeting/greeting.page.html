@@ -1,0 +1,23 @@
+<main class="greeting-page" *transloco="let t">
+  <picture class="greeting-page__backdrop" aria-hidden="true">
+    <source type="image/avif" [attr.srcset]="bokeh.avif" />
+    <img class="greeting-page__photo" alt="" fetchpriority="high" [src]="bokeh.webp" />
+  </picture>
+  <div class="greeting-page__scrim" aria-hidden="true"></div>
+  <div class="greeting-page__content">
+    <p class="greeting-page__kicker greeting-page__line">{{ t('brand.kicker') }}</p>
+    @if (store.greeting(); as greeting) {
+    <app-greeting-message
+      class="greeting-page__line greeting-page__line--2"
+      [greeting]="greeting"
+    />
+    }
+    <button
+      class="greeting-page__close greeting-page__line greeting-page__line--3"
+      type="button"
+      (click)="close()"
+    >
+      {{ t('greeting.close') }}
+    </button>
+  </div>
+</main>

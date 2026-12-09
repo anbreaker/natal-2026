@@ -1,0 +1,87 @@
+.access {
+  flex: 1;
+  isolation: isolate;
+  min-block-size: 100dvh;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Darkens the top and the bottom of the photo, where the text sits on a phone. */
+.access__scrim {
+  background: linear-gradient(
+    var(--color-scrim) 0%,
+    transparent 30%,
+    transparent 55%,
+    var(--color-scrim) 82%
+  );
+  inset: 0;
+  position: absolute;
+  transition: opacity var(--scene-ui-fade) var(--ease-out);
+}
+
+.access__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  justify-content: space-between;
+  min-block-size: 100dvh;
+  padding: var(--space-6) var(--gutter) var(--space-5);
+  position: relative;
+  transition:
+    opacity var(--scene-ui-fade) var(--ease-out),
+    transform var(--scene-ui-fade) var(--ease-out);
+}
+
+/* The text steps aside so the tree has the stage. */
+.access--lit .access__scrim,
+.access--lit .access__content {
+  opacity: 0;
+}
+
+.access--lit .access__content {
+  transform: translateY(0.75rem);
+}
+
+.access__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.access__kicker {
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.access__title {
+  font-size: clamp(2.375rem, 10vw, 3.5rem);
+}
+
+@media (min-width: 1024px) {
+  .access__scrim {
+    background: linear-gradient(
+      to right,
+      var(--color-scrim) 0%,
+      var(--color-scrim-soft) 30%,
+      transparent 55%
+    );
+  }
+
+  .access__content {
+    inline-size: calc(28rem + 2 * var(--gutter));
+    justify-content: center;
+  }
+
+  .access--lit .access__content {
+    transform: translateX(-1rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .access--lit .access__content {
+    transform: none;
+  }
+}

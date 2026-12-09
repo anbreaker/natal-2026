@@ -1,6 +1,19 @@
 {
-  "home": {
-    "subtitle": "Algo nuevo se está preparando. Vuelve pronto.",
-    "title": "Feliz Navidad 2026"
+  "access": {
+    "codeLabel": "Tu código",
+    "codePlaceholder": "Escribe aquí tu código secreto",
+    "empty": "Escribe tu código para continuar.",
+    "invalid": "Ese código no abre ningún saludo. Revísalo e inténtalo de nuevo.",
+    "submit": "Encender el árbol",
+    "title": "Alguien ha preparado algo para ti",
+    "unlocking": "Abriendo…"
+  },
+  "brand": {
+    "kicker": "Nochebuena 2026",
+    "rootdevsLink": "rootdevs.es, se abre en una ventana nueva"
+  },
+  "greeting": {
+    "close": "Apagar las luces",
+    "defaultTitle": "Feliz Navidad"
   }
 }

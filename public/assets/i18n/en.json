@@ -1,6 +1,19 @@
 {
-  "home": {
-    "subtitle": "Something new is on its way. Come back soon.",
-    "title": "Merry Christmas 2026"
+  "access": {
+    "codeLabel": "Your code",
+    "codePlaceholder": "Type your secret code here",
+    "empty": "Type your code to continue.",
+    "invalid": "That code does not open any greeting. Check it and try again.",
+    "submit": "Light up the tree",
+    "title": "Someone made something for you",
+    "unlocking": "Opening…"
+  },
+  "brand": {
+    "kicker": "Christmas Eve 2026",
+    "rootdevsLink": "rootdevs.es, opens in a new window"
+  },
+  "greeting": {
+    "close": "Turn off the lights",
+    "defaultTitle": "Merry Christmas"
   }
 }

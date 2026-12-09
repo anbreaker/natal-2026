@@ -1,0 +1,11 @@
+<main class="access" *transloco="let t" [class.access--lit]="isLit()">
+  <app-christmas-scene [lit]="isLit()" />
+  <div class="access__scrim" aria-hidden="true"></div>
+  <div class="access__content" [attr.inert]="isLit() ? '' : null">
+    <header class="access__intro">
+      <p class="access__kicker">{{ t('brand.kicker') }}</p>
+      <h1 class="access__title">{{ t('access.title') }}</h1>
+    </header>
+    <app-code-form [status]="store.status()" (codeSubmitted)="openGreeting($event)" />
+  </div>
+</main>
