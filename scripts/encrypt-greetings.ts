@@ -25,6 +25,8 @@ import {
 import { PASSPHRASE_WORDS } from './passphrase-words.ts';
 
 const CODE_WORD_COUNT = 5;
+// Matches the shortest word of the generated list, so hand-written codes are never weaker.
+const MIN_WORD_LENGTH = 3;
 const DEFAULT_SOURCE_PATH = 'greetings.local.json';
 const DEFAULT_OUT_DIR = join('public', GREETINGS_DIR);
 
@@ -51,8 +53,14 @@ interface EncryptFileOptions {
   sourcePath?: string;
 }
 
-const generatePassphrase = (): string =>
-  Array.from(randomBytes(CODE_WORD_COUNT), (byte) => PASSPHRASE_WORDS[byte]).join('-');
+// Distinct words, so a generated code also passes the checks for hand-written ones when the
+// script reads it back on the next run (5 distinct words out of 256 still give ~40 bits).
+const generatePassphrase = (): string => {
+  const words = new Set<string>();
+  while (words.size < CODE_WORD_COUNT) words.add(PASSPHRASE_WORDS[randomBytes(1)[0]]);
+
+  return [...words].join('-');
+};
 
 const assertCompleteGreeting = ({ greeting, name }: GreetingRecipient): void => {
   const missingLang = SUPPORTED_LANGS.find((lang) => !greeting.messages?.[lang]?.trim());
@@ -68,8 +76,15 @@ const resolveCode = ({ code, name }: GreetingRecipient, usedCodes: Set<string>):
   }
 
   const normalized = normalizeCode(code);
-  if (normalized.split('-').length < CODE_WORD_COUNT) {
+  const words = normalized.split('-');
+  if (words.length < CODE_WORD_COUNT) {
     throw new Error(`${name}: the code must have at least ${CODE_WORD_COUNT} words`);
+  }
+  const strongWords = new Set(words.filter((word) => word.length >= MIN_WORD_LENGTH));
+  if (strongWords.size < CODE_WORD_COUNT) {
+    throw new Error(
+      `${name}: the code is too easy to guess, use ${CODE_WORD_COUNT} different words of ${MIN_WORD_LENGTH} or more letters`
+    );
   }
   if (usedCodes.has(normalized)) {
     throw new Error(`${name}: the code is already used by another recipient`);

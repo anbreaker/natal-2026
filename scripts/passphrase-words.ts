@@ -1,4 +1,4 @@
-// 256 words so one random byte picks a word with no modulo bias (5 words = 40 bits).
+// 256 words so one random byte picks a word with no modulo bias (5 distinct words ≈ 40 bits).
 // Plain ASCII and already normalized, so a code reads the same once normalizeCode() runs.
 export const PASSPHRASE_WORDS: readonly string[] = [
   'reno',

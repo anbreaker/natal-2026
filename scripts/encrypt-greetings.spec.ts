@@ -38,6 +38,15 @@ describe('encryptRecipients', () => {
     expect(words.every((word) => PASSPHRASE_WORDS.includes(word))).toBe(true);
   });
 
+  it('should generate codes that pass its own checks when the script runs again', async () => {
+    const first = await encryptRecipients(
+      Array.from({ length: 200 }, (_, index) => recipient(`R${index}`)),
+      TEST_KDF
+    );
+
+    await expect(encryptRecipients(first.recipients, TEST_KDF)).resolves.toBeDefined();
+  });
+
   it('should keep a given code in its normalized form', async () => {
     const { recipients } = await encryptRecipients(
       [recipient('Ana', ' Reno Faro Canela Siete LUNA ')],
@@ -71,6 +80,15 @@ describe('encryptRecipients', () => {
     );
   });
 
+  it.each(['1-1-1-1-1', 'reno-reno-reno-reno-reno', 'a-b-c-d-e'])(
+    'should reject the guessable code "%s"',
+    async (code) => {
+      await expect(encryptRecipients([recipient('Ana', code)], TEST_KDF)).rejects.toThrow(
+        'Ana: the code is too easy to guess, use 5 different words of 3 or more letters'
+      );
+    }
+  );
+
   it('should reject two recipients with the same code', async () => {
     const code = 'reno-faro-canela-siete-luna';
 
@@ -86,6 +104,13 @@ describe('encryptRecipients', () => {
     await expect(encryptRecipients([incomplete], TEST_KDF)).rejects.toThrow(
       'Ana: missing message for "pt"'
     );
+  });
+});
+
+describe('PASSPHRASE_WORDS', () => {
+  it('should hold 256 unique words so one random byte picks any of them', () => {
+    expect(PASSPHRASE_WORDS).toHaveLength(256);
+    expect(new Set(PASSPHRASE_WORDS).size).toBe(256);
   });
 });
 
