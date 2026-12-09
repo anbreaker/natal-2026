@@ -6,9 +6,10 @@
   position: relative;
 }
 
+/* Fixed layers: a long message scrolls over the photo instead of dragging it along. */
 .greeting-page__backdrop {
   inset: 0;
-  position: absolute;
+  position: fixed;
 }
 
 /* Rack focus: the lights start blurred and close, then settle into focus behind the words. */
@@ -28,16 +29,32 @@
     var(--color-scrim-warm) 100%
   );
   inset: 0;
-  position: absolute;
+  position: fixed;
+}
+
+/* Phones: text scrolling up fades out under the fixed logo and menu instead of colliding. */
+.greeting-page__top-fade {
+  backdrop-filter: blur(8px);
+  background: var(--color-scrim);
+  block-size: calc(var(--touch-target) + 2 * var(--space-4));
+  inset-block-start: 0;
+  inset-inline: 0;
+  /* The mask, not the colour, does the fade, so the blur also melts away at the bottom edge. */
+  mask-image: linear-gradient(#000 55%, transparent);
+  pointer-events: none;
+  position: fixed;
+  z-index: 1;
 }
 
 .greeting-page__content {
+  align-items: center;
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
   min-block-size: 100dvh;
   padding: var(--space-6) var(--gutter) var(--space-5);
   position: relative;
+  text-align: center;
 }
 
 .greeting-page__line {
@@ -98,19 +115,24 @@
 }
 
 @media (min-width: 1024px) {
+  .greeting-page__top-fade {
+    display: none;
+  }
+
   .greeting-page__scrim {
-    background: linear-gradient(
-      to right,
+    background: radial-gradient(
+      ellipse 60% 90% at center,
       var(--color-scrim-warm) 0%,
-      var(--color-scrim-warm-soft) 50%,
+      var(--color-scrim-warm-soft) 60%,
       transparent 100%
     );
   }
 
+  /* Narrower centred column; it grows past the viewport with long messages and scrolls. */
   .greeting-page__content {
-    align-items: flex-start;
-    inline-size: calc(36rem + 2 * var(--gutter));
+    inline-size: min(100%, calc(40rem + 2 * var(--gutter)));
     justify-content: center;
+    margin-inline: auto;
   }
 
   .greeting-page__close {
