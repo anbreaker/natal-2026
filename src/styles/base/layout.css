@@ -1,0 +1,9 @@
+/*
+ * Rules that span components. A signed greeting already shows the rootdevs logo next to the
+ * signature, so on desktop the fixed corner logo steps aside instead of appearing twice.
+ */
+@media (min-width: 1024px) {
+  body:has(.greeting-message__signature) .app__brand {
+    display: none;
+  }
+}

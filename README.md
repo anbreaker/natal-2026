@@ -59,6 +59,7 @@ It is developed with AI coding agents using Organic-Driven Development with [gen
 1. Copy `greetings.example.json` to `greetings.local.json` and write one entry per greeting. `name` is a local label and is never published. `code` is optional.
    - **The general greeting** is the one entry whose `code` is `feliz-navidad-para-todos-vosotros` (`PUBLIC_GREETING_CODE`). Visitors without a code open it with the "No code? See the greeting" link, so that code is public on purpose; it only opens this greeting. It shows the shared title ("Merry Christmas"). The script warns if no entry uses it.
    - **A personal greeting** is one entry per person with its own code. Add `titles` (all three languages) to greet them by name, for example "Merry Christmas, Ana". The title is encrypted with the message.
+   - **`signature`** (optional) is a name shown under the message next to the rootdevs logo, which links to rootdevs.es. The general greeting is signed this way.
 2. Run `npm run greetings:encrypt`. It prints `name: code` for each recipient. It generates a code for every recipient without one and writes it back to the source, so codes stay stable across runs.
 3. Commit `public/assets/greetings/` (ciphertext only) and hand each code out privately.
 
@@ -217,6 +218,7 @@ Se desarrolla con agentes de IA usando Organic-Driven Development con [gentle-ai
 1. Copia `greetings.example.json` a `greetings.local.json` y escribe una entrada por saludo. `name` es una etiqueta local y nunca se publica. `code` es opcional.
    - **El saludo general** es la entrada cuyo `code` es `feliz-navidad-para-todos-vosotros` (`PUBLIC_GREETING_CODE`). Quien no tenga código lo abre con el enlace «¿No tienes código? Ver la felicitación», así que ese código es público a propósito; solo abre este saludo. Muestra el título común («Feliz Navidad»). El script avisa si ninguna entrada lo usa.
    - **Un saludo personal** es una entrada por persona con su propio código. Añade `titles` (los tres idiomas) para saludarla por su nombre, por ejemplo «Feliz Navidad, Ana». El título se cifra junto con el mensaje.
+   - **`signature`** (opcional) es un nombre que se muestra bajo el mensaje junto al logo de rootdevs, que enlaza a rootdevs.es. El saludo general va firmado así.
 2. Ejecuta `npm run greetings:encrypt`. Muestra `nombre: código` por cada destinatario. Genera un código para quien no tenga y lo guarda en el origen, así los códigos no cambian entre ejecuciones.
 3. Commitea `public/assets/greetings/` (solo texto cifrado) y entrega cada código en privado.
 
@@ -375,6 +377,7 @@ hotfix/*   <- correcciones urgentes
 1. Copia `greetings.example.json` para `greetings.local.json` e escreve uma entrada por mensagem. `name` é uma etiqueta local e nunca é publicada. `code` é opcional.
    - **A mensagem geral** é a entrada cujo `code` é `feliz-navidad-para-todos-vosotros` (`PUBLIC_GREETING_CODE`). Quem não tiver código abre-a com a ligação «Não tens código? Ver a mensagem», por isso esse código é público de propósito; só abre esta mensagem. Mostra o título comum («Feliz Natal»). O _script_ avisa se nenhuma entrada o usar.
    - **Uma mensagem pessoal** é uma entrada por pessoa com o seu próprio código. Acrescenta `titles` (os três idiomas) para a cumprimentar pelo nome, por exemplo «Feliz Natal, Ana». O título é cifrado com a mensagem.
+   - **`signature`** (opcional) é um nome mostrado sob a mensagem junto ao logótipo da rootdevs, que liga a rootdevs.es. A mensagem geral é assinada assim.
 2. Executa `npm run greetings:encrypt`. Mostra `nome: código` para cada destinatário. Gera um código para quem não tiver e guarda-o na origem, para que os códigos não mudem entre execuções.
 3. Faz _commit_ de `public/assets/greetings/` (só texto cifrado) e entrega cada código em privado.
 
