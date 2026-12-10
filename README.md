@@ -26,6 +26,8 @@
 
 The 2026 edition of a Christmas greeting for friends and family. Each recipient types a personal code and the page lights up into their own message. Greetings are encrypted in the repository and decrypted in the browser, with no backend and no running costs. Built with Angular 22: standalone components, Signals, zoneless change detection, native CSS, View Transitions, Vite and Transloco-based i18n. Trilingual: Spanish (default), English (US) and Portuguese (PT).
 
+https://github.com/user-attachments/assets/00d2c7ac-0061-4495-bde4-9149bb9f7014
+
 ## 🇬🇧 English
 
 ### 🧭 Overview
