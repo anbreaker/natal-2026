@@ -26,18 +26,21 @@
 
 The 2026 edition of a Christmas greeting for friends and family. Each recipient types a personal code and the page lights up into their own message. Greetings are encrypted in the repository and decrypted in the browser, with no backend and no running costs. Built with Angular 22: standalone components, Signals, zoneless change detection, native CSS, View Transitions, Vite and Transloco-based i18n. Trilingual: Spanish (default), English (US) and Portuguese (PT).
 
+<p align="center"><b>Live:</b> <a href="https://natal2026.rootdevs.es">natal2026.rootdevs.es</a></p>
+
 https://github.com/user-attachments/assets/00d2c7ac-0061-4495-bde4-9149bb9f7014
 
 ## 🇬🇧 English
 
 ### 🧭 Overview
 
-> Status: the encrypted code access works end to end. The visual concept ("Christmas Eve lights up": a realistic living room whose tree lights switch on when the code opens) is designed and comes next, followed by deployment.
+> Status: live at [natal2026.rootdevs.es](https://natal2026.rootdevs.es) for Christmas 2026. The encrypted code access, the living-room scene and every greeting are deployed.
 
 - **A code opens the greeting**: five words such as `reno-faro-canela-siete-luna`. Case, accents and separators are ignored.
 - **Encrypted, no backend**: the repository and the deployed site only hold ciphertext. Without the code, a greeting file reveals nothing.
 - **One tab, one session**: the opened greeting survives a reload but is forgotten when the tab closes or the visitor closes it.
 - **Language from the browser**: Spanish, English (US) or Portuguese (PT), with Spanish as the fallback. Every greeting is written in all three.
+- **Christmas Eve lights up**: the access page shows a realistic, dark living room. When a valid code opens, the tree lights switch on and the greeting appears over a warm bokeh background.
 - **Motion with care**: View Transitions between pages, all off under `prefers-reduced-motion`.
 
 ### 🤖 How this project is built
@@ -52,6 +55,8 @@ It is developed with AI coding agents using Organic-Driven Development with [gen
 - Vite 8 + `@analogjs/vite-plugin-angular` as the only build tool
 - Web Crypto API (PBKDF2, HKDF, AES-GCM), in the browser and in Node
 - Transloco 8
+- Lora (titles) and Figtree (body), self-hosted with Fontsource: no font CDN
+- Scene photos in AVIF with a WebP fallback, landscape and portrait
 - Vitest 4 + JSDOM
 - ESLint 10 + `angular-eslint`
 - Prettier 3 + plugins for CSS order, attribute order and JSON keys
@@ -84,7 +89,7 @@ Screaming architecture: folders are named after the business domain, not after a
 src/
 ├── app/
 │   ├── core/        # const, services, store, utils (app-wide singletons)
-│   ├── features/    # access (code, encryption, guard), greeting
+│   ├── features/    # access (code, encryption, guard), greeting, scene
 │   ├── pages/       # routed screens: access, greeting
 │   └── shared/      # domain-agnostic components and testing helpers
 ├── environments/
@@ -93,7 +98,7 @@ scripts/             # encrypt-greetings (runs on plain Node)
 public/assets/
 ├── greetings/       # ciphertext only
 ├── i18n/
-└── images/
+└── images/          # brand logo, scene photos
 ```
 
 Path aliases: `@core`, `@features`, `@pages`, `@shared`, `@environments`, `@assets`, `@styles`.
@@ -127,6 +132,7 @@ npm run lint
 npm run lint:fix
 npm run format
 npm run typecheck:scripts
+npm run commit:validate -- "docs(readme): refresh"
 
 # Greetings
 npm run greetings:encrypt
@@ -191,12 +197,13 @@ hotfix/*   <- urgent fixes
 
 ### 🧭 Resumen
 
-> Estado: el acceso con código cifrado funciona de punta a punta. El concepto visual («Nochebuena se enciende»: un salón realista cuyo árbol se ilumina al abrir el código) está diseñado y es lo siguiente, seguido del despliegue.
+> Estado: publicado en [natal2026.rootdevs.es](https://natal2026.rootdevs.es) para la Navidad de 2026. El acceso con código cifrado, la escena del salón y todos los saludos están desplegados.
 
 - **Un código abre el saludo**: cinco palabras como `reno-faro-canela-siete-luna`. Se ignoran mayúsculas, tildes y separadores.
 - **Cifrado y sin backend**: el repositorio y la web publicada solo contienen texto cifrado. Sin el código, un archivo de saludo no revela nada.
 - **Una pestaña, una sesión**: el saludo abierto sobrevive a una recarga, pero se olvida al cerrar la pestaña o al cerrarlo.
 - **Idioma del navegador**: castellano, inglés (EE. UU.) o portugués (PT), con el castellano como respaldo. Cada saludo se escribe en los tres.
+- **Nochebuena se enciende**: la página de acceso muestra un salón realista a oscuras. Al abrir un código válido, se encienden las luces del árbol y el saludo aparece sobre un fondo cálido desenfocado.
 - **Movimiento con cuidado**: View Transitions entre páginas, todo desactivado con `prefers-reduced-motion`.
 
 ### 🤖 Cómo se construye este proyecto
@@ -211,6 +218,8 @@ Se desarrolla con agentes de IA usando Organic-Driven Development con [gentle-ai
 - Vite 8 + `@analogjs/vite-plugin-angular` como única herramienta de build
 - Web Crypto API (PBKDF2, HKDF, AES-GCM), en el navegador y en Node
 - Transloco 8
+- Lora (títulos) y Figtree (texto), alojadas con Fontsource: sin CDN de tipografías
+- Fotos de la escena en AVIF con respaldo WebP, en horizontal y vertical
 - Vitest 4 + JSDOM
 - ESLint 10 + `angular-eslint`
 - Prettier 3 + plugins para el orden de CSS, de atributos y de claves JSON
@@ -243,7 +252,7 @@ Screaming architecture: las carpetas se nombran por el dominio de negocio, no po
 src/
 ├── app/
 │   ├── core/        # const, services, store, utils (singletons de toda la app)
-│   ├── features/    # access (código, cifrado, guard), greeting
+│   ├── features/    # access (código, cifrado, guard), greeting, scene
 │   ├── pages/       # pantallas con ruta: access, greeting
 │   └── shared/      # componentes agnósticos del dominio y utilidades de test
 ├── environments/
@@ -252,7 +261,7 @@ scripts/             # encrypt-greetings (se ejecuta con Node)
 public/assets/
 ├── greetings/       # solo texto cifrado
 ├── i18n/
-└── images/
+└── images/          # logo de la marca, fotos de la escena
 ```
 
 Alias de rutas: `@core`, `@features`, `@pages`, `@shared`, `@environments`, `@assets`, `@styles`.
@@ -286,6 +295,7 @@ npm run lint
 npm run lint:fix
 npm run format
 npm run typecheck:scripts
+npm run commit:validate -- "docs(readme): refresh"
 
 # Saludos
 npm run greetings:encrypt
@@ -350,12 +360,13 @@ hotfix/*   <- correcciones urgentes
 
 ### 🧭 Resumo
 
-> Estado: o acesso com código cifrado funciona de ponta a ponta. O conceito visual («A Consoada acende-se»: uma sala realista cuja árvore se ilumina quando o código abre) está desenhado e é o passo seguinte, seguido do _deploy_.
+> Estado: publicado em [natal2026.rootdevs.es](https://natal2026.rootdevs.es) para o Natal de 2026. O acesso com código cifrado, a cena da sala e todas as mensagens estão publicados.
 
 - **Um código abre a mensagem**: cinco palavras como `reno-faro-canela-siete-luna`. Maiúsculas, acentos e separadores são ignorados.
 - **Cifrado e sem _backend_**: o repositório e o site publicado só contêm texto cifrado. Sem o código, um ficheiro de mensagem não revela nada.
 - **Um separador, uma sessão**: a mensagem aberta sobrevive a um recarregamento, mas é esquecida ao fechar o separador ou ao fechá-la.
 - **Idioma do navegador**: espanhol, inglês (EUA) ou português (PT), com o espanhol como alternativa. Cada mensagem é escrita nos três.
+- **A Consoada acende-se**: a página de acesso mostra uma sala realista às escuras. Quando um código válido abre, as luzes da árvore acendem-se e a mensagem aparece sobre um fundo quente desfocado.
 - **Movimento com cuidado**: _View Transitions_ entre páginas, tudo desativado com `prefers-reduced-motion`.
 
 ### 🤖 Como este projeto é construído
@@ -370,6 +381,8 @@ hotfix/*   <- correcciones urgentes
 - Vite 8 + `@analogjs/vite-plugin-angular` como única ferramenta de _build_
 - Web Crypto API (PBKDF2, HKDF, AES-GCM), no navegador e no Node
 - Transloco 8
+- Lora (títulos) e Figtree (texto), alojadas com Fontsource: sem CDN de tipos de letra
+- Fotos da cena em AVIF com alternativa WebP, na horizontal e na vertical
 - Vitest 4 + JSDOM
 - ESLint 10 + `angular-eslint`
 - Prettier 3 + _plugins_ para a ordem de CSS, de atributos e de chaves JSON
@@ -402,7 +415,7 @@ _Screaming architecture_: as pastas têm o nome do domínio de negócio, não de
 src/
 ├── app/
 │   ├── core/        # const, services, store, utils (singletons de toda a app)
-│   ├── features/    # access (código, cifra, guard), greeting
+│   ├── features/    # access (código, cifra, guard), greeting, scene
 │   ├── pages/       # ecrãs com rota: access, greeting
 │   └── shared/      # componentes agnósticos do domínio e utilitários de teste
 ├── environments/
@@ -411,7 +424,7 @@ scripts/             # encrypt-greetings (corre com Node)
 public/assets/
 ├── greetings/       # só texto cifrado
 ├── i18n/
-└── images/
+└── images/          # logótipo da marca, fotos da cena
 ```
 
 _Aliases_ de caminhos: `@core`, `@features`, `@pages`, `@shared`, `@environments`, `@assets`, `@styles`.
@@ -445,6 +458,7 @@ npm run lint
 npm run lint:fix
 npm run format
 npm run typecheck:scripts
+npm run commit:validate -- "docs(readme): refresh"
 
 # Mensagens
 npm run greetings:encrypt
