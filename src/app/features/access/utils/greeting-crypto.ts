@@ -8,12 +8,14 @@ import type {
 
 const AES_KEY_BYTES = 32;
 const ID_BYTES = 32;
+const RECEIPT_BYTES = 32;
 /** One SHA-256 output block: see deriveGreetingSecrets. */
 const MASTER_BYTES = 32;
-/** Domain separation: the id and the key are independent even though they share a master. */
+/** Domain separation: id, key and receipt are independent even though they share a master. */
 const HKDF_INFO = {
   id: 'natal-2026/greeting-id',
   key: 'natal-2026/greeting-key',
+  receipt: 'natal-2026/open-receipt',
 } as const;
 const IV_BYTES = 12;
 const PAYLOAD_VERSION = 1;
@@ -44,8 +46,8 @@ const hkdfParams = (info: string): HkdfParams => ({
 });
 
 /**
- * One slow PBKDF2 run yields a master secret; HKDF (fast) splits it into the AES key and the file
- * id. The id must not come from a fast hash of the code, or a file URL could be brute-forced at
+ * One slow PBKDF2 run yields a master secret; HKDF (fast) splits it into the AES key, the file id
+ * and the open receipt. The id must not come from a fast hash of the code, or a file URL could be brute-forced at
  * hash speed. PBKDF2 asks for a single SHA-256 block on purpose: asking it for more output runs it
  * once per block, so visitors would pay that cost several times while attackers pay it once.
  */
@@ -70,6 +72,11 @@ export const deriveGreetingSecrets = async (
     'deriveKey',
   ]);
   const idBits = await crypto.subtle.deriveBits(hkdfParams(HKDF_INFO.id), master, ID_BYTES * 8);
+  const receiptBits = await crypto.subtle.deriveBits(
+    hkdfParams(HKDF_INFO.receipt),
+    master,
+    RECEIPT_BYTES * 8
+  );
   const key = await crypto.subtle.deriveKey(
     hkdfParams(HKDF_INFO.key),
     master,
@@ -78,8 +85,16 @@ export const deriveGreetingSecrets = async (
     ['encrypt', 'decrypt']
   );
 
-  return { id: toHex(new Uint8Array(idBits)), key };
+  return {
+    id: toHex(new Uint8Array(idBits)),
+    key,
+    receipt: toHex(new Uint8Array(receiptBits)),
+  };
 };
+
+/** What the server keeps per greeting: it can check a receipt without being able to forge one. */
+export const hashOpenReceipt = async (receipt: string): Promise<string> =>
+  toHex(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(receipt))));
 
 export const encryptGreeting = async (
   plaintext: string,

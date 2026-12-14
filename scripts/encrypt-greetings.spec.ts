@@ -9,6 +9,7 @@ import type { GreetingData } from '../src/app/features/greeting/models/greeting.
 import {
   decryptGreeting,
   deriveGreetingSecrets,
+  hashOpenReceipt,
 } from '../src/app/features/access/utils/greeting-crypto.ts';
 import {
   encryptGreetingsFile,
@@ -155,12 +156,13 @@ describe('encryptGreetingsFile', () => {
   it('should write codes back to the source and replace the output folder with ciphertext', async () => {
     const sourcePath = join(workDir, 'greetings.local.json');
     const outDir = join(workDir, 'greetings');
+    const receiptsPath = join(workDir, 'open-receipts.json');
     await writeFile(sourcePath, JSON.stringify({ recipients: [recipient('Ana')] }));
-    await encryptGreetingsFile({ kdf: TEST_KDF, outDir, sourcePath });
+    await encryptGreetingsFile({ kdf: TEST_KDF, outDir, receiptsPath, sourcePath });
     const staleFile = join(outDir, 'stale.json');
     await writeFile(staleFile, '{}');
 
-    const printed = await encryptGreetingsFile({ kdf: TEST_KDF, outDir, sourcePath });
+    const printed = await encryptGreetingsFile({ kdf: TEST_KDF, outDir, receiptsPath, sourcePath });
 
     const source = JSON.parse(await readFile(sourcePath, 'utf8')) as {
       recipients: GreetingRecipient[];
@@ -176,6 +178,28 @@ describe('encryptGreetingsFile', () => {
     expect(printed).toContain(`Ana: ${code}`);
   });
 
+  it('should write the SHA-256 of each open receipt keyed by greeting id, and nothing else', async () => {
+    const sourcePath = join(workDir, 'greetings.local.json');
+    const receiptsPath = join(workDir, 'api', 'open-receipts.json');
+    await writeFile(
+      sourcePath,
+      JSON.stringify({ recipients: [recipient('Ana', 'reno-faro-canela-siete-luna')] })
+    );
+
+    await encryptGreetingsFile({
+      kdf: TEST_KDF,
+      outDir: join(workDir, 'out'),
+      receiptsPath,
+      sourcePath,
+    });
+
+    const { id, receipt } = await deriveGreetingSecrets('reno-faro-canela-siete-luna', TEST_KDF);
+    const written = await readFile(receiptsPath, 'utf8');
+    expect(JSON.parse(written)).toEqual({ [id]: await hashOpenReceipt(receipt) });
+    expect(written).not.toContain(receipt);
+    expect(written).not.toContain('Ana');
+  });
+
   it('should warn when no greeting answers the "no code" link', async () => {
     const sourcePath = join(workDir, 'greetings.local.json');
     await writeFile(sourcePath, JSON.stringify({ recipients: [recipient('Ana')] }));
@@ -183,6 +207,7 @@ describe('encryptGreetingsFile', () => {
     const printed = await encryptGreetingsFile({
       kdf: TEST_KDF,
       outDir: join(workDir, 'out'),
+      receiptsPath: join(workDir, 'open-receipts.json'),
       sourcePath,
     });
 
@@ -201,6 +226,7 @@ describe('encryptGreetingsFile', () => {
     const printed = await encryptGreetingsFile({
       kdf: TEST_KDF,
       outDir: join(workDir, 'out'),
+      receiptsPath: join(workDir, 'open-receipts.json'),
       sourcePath,
     });
 

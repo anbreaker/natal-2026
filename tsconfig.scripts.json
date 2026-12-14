@@ -5,5 +5,5 @@
     "types": ["node", "vitest/globals"]
   },
   "extends": "./tsconfig.json",
-  "include": ["scripts/**/*.ts"]
+  "include": ["scripts/**/*.ts", "api/**/*.ts"]
 }
