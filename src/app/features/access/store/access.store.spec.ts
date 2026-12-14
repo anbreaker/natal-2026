@@ -1,21 +1,32 @@
 import { TestBed } from '@angular/core/testing';
 
-import { ACCESS_SESSION_KEY } from '@features/access/const/access.const';
+import { ACCESS_SESSION_KEY, GREETING_OPEN_REPORT_PATH } from '@features/access/const/access.const';
+import { GREETING_OPEN_REPORT_URL } from '@features/access/const/greeting-open-report.token';
 import {
   greetingUrlFor,
   provideTestGreetingKdf,
   stubGreetingHost,
   TEST_CODE,
   TEST_GREETING,
+  TEST_GREETING_KDF,
 } from '@features/access/testing/encrypted-greeting.fixture';
+import { deriveGreetingSecrets } from '@features/access/utils/greeting-crypto';
 
 import { AccessStore } from './access.store';
 
-const createStore = (): AccessStore => {
-  TestBed.configureTestingModule({ providers: [provideTestGreetingKdf()] });
+const createStore = (reportUrl: string | null = null): AccessStore => {
+  TestBed.configureTestingModule({
+    providers: [
+      provideTestGreetingKdf(),
+      { provide: GREETING_OPEN_REPORT_URL, useValue: reportUrl },
+    ],
+  });
 
   return TestBed.inject(AccessStore);
 };
+
+const reportCalls = (fetchMock: ReturnType<typeof vi.fn>): unknown[][] =>
+  fetchMock.mock.calls.filter(([url]) => url === GREETING_OPEN_REPORT_PATH);
 
 describe('AccessStore', () => {
   afterEach(() => {
@@ -112,6 +123,57 @@ describe('AccessStore', () => {
 
     expect(store.greeting()).toBeNull();
     expect(store.isUnlocked()).toBe(false);
+  });
+
+  it('should report a successful open with its id and receipt, without waiting for it', async () => {
+    const fetchMock = await stubGreetingHost();
+    const store = createStore(GREETING_OPEN_REPORT_PATH);
+    const { id, receipt } = await deriveGreetingSecrets(TEST_CODE, TEST_GREETING_KDF);
+
+    expect(await store.unlock(TEST_CODE)).toBe(true);
+    expect(reportCalls(fetchMock)).toEqual([
+      [
+        GREETING_OPEN_REPORT_PATH,
+        {
+          body: JSON.stringify({ id, receipt }),
+          headers: { 'Content-Type': 'application/json' },
+          keepalive: true,
+          method: 'POST',
+        },
+      ],
+    ]);
+  });
+
+  it('should not report a code that opens nothing', async () => {
+    const fetchMock = await stubGreetingHost();
+    const store = createStore(GREETING_OPEN_REPORT_PATH);
+
+    await store.unlock('codigo-que-no-existe-para-nadie');
+
+    expect(reportCalls(fetchMock)).toEqual([]);
+  });
+
+  it('should not report anything when reporting is off, as outside production', async () => {
+    const fetchMock = await stubGreetingHost();
+    const store = createStore(null);
+
+    await store.unlock(TEST_CODE);
+
+    expect(reportCalls(fetchMock)).toEqual([]);
+  });
+
+  it('should still open the greeting when the report fails', async () => {
+    const fetchMock = await stubGreetingHost();
+    const serveGreeting = fetchMock.getMockImplementation();
+    fetchMock.mockImplementation(async (url: string, init?: RequestInit) =>
+      url === GREETING_OPEN_REPORT_PATH
+        ? Promise.reject(new Error('offline'))
+        : serveGreeting?.(url, init)
+    );
+    const store = createStore(GREETING_OPEN_REPORT_PATH);
+
+    expect(await store.unlock(TEST_CODE)).toBe(true);
+    expect(store.greeting()).toEqual(TEST_GREETING);
   });
 
   it('should forget the greeting on lock', async () => {

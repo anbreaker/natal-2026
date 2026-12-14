@@ -16,4 +16,6 @@ export interface GreetingSecrets {
   /** Public file name of the greeting. */
   id: string;
   key: CryptoKey;
+  /** Proof that the code was known, sent when a greeting opens so the server can count it. */
+  receipt: string;
 }

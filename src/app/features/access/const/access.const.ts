@@ -15,6 +15,9 @@ export const GREETINGS_DIR = 'assets/greetings';
 
 export const GREETING_FILE_EXTENSION = '.json';
 
+/** Served by `api/greeting-opened.ts`, which counts each greeting opened with its code. */
+export const GREETING_OPEN_REPORT_PATH = '/api/greeting-opened';
+
 /**
  * Code of the general greeting, opened by the "no code" link. It is public on purpose: it only
  * opens that greeting, and every personal greeting keeps its own key.
