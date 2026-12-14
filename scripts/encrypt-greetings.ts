@@ -3,7 +3,7 @@
 // Runs on plain Node (type stripping): local imports need their `.ts` extension.
 import { randomBytes } from 'node:crypto';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 
 import type {
   EncryptedGreeting,
@@ -21,6 +21,7 @@ import {
 import {
   deriveGreetingSecrets,
   encryptGreeting,
+  hashOpenReceipt,
   normalizeCode,
 } from '../src/app/features/access/utils/greeting-crypto.ts';
 import { PASSPHRASE_WORDS } from './passphrase-words.ts';
@@ -30,6 +31,8 @@ const CODE_WORD_COUNT = 5;
 const MIN_WORD_LENGTH = 3;
 const DEFAULT_SOURCE_PATH = 'greetings.local.json';
 const DEFAULT_OUT_DIR = join('public', GREETINGS_DIR);
+// Read by api/greeting-opened.ts; the `_` folder keeps Vercel from turning it into a function.
+const DEFAULT_RECEIPTS_PATH = join('api', '_data', 'open-receipts.json');
 
 export interface GreetingRecipient {
   /** Generated when missing, then written back so it stays stable across runs. */
@@ -42,6 +45,8 @@ export interface GreetingRecipient {
 export interface PublishedGreeting {
   id: string;
   payload: EncryptedGreeting;
+  /** SHA-256 of the open receipt: public-safe, it cannot be turned back into the receipt. */
+  receiptHash: string;
 }
 
 interface GreetingsSource {
@@ -51,6 +56,7 @@ interface GreetingsSource {
 interface EncryptFileOptions {
   kdf?: KdfParams;
   outDir?: string;
+  receiptsPath?: string;
   sourcePath?: string;
 }
 
@@ -114,9 +120,13 @@ export const encryptRecipients = async (
 
   const files = await Promise.all(
     withCodes.map(async ({ code, greeting }) => {
-      const { id, key } = await deriveGreetingSecrets(code, kdf);
+      const { id, key, receipt } = await deriveGreetingSecrets(code, kdf);
 
-      return { id, payload: await encryptGreeting(JSON.stringify(greeting), key) };
+      return {
+        id,
+        payload: await encryptGreeting(JSON.stringify(greeting), key),
+        receiptHash: await hashOpenReceipt(receipt),
+      };
     })
   );
 
@@ -127,6 +137,7 @@ export const encryptRecipients = async (
 export const encryptGreetingsFile = async ({
   kdf = GREETING_KDF,
   outDir = DEFAULT_OUT_DIR,
+  receiptsPath = DEFAULT_RECEIPTS_PATH,
   sourcePath = DEFAULT_SOURCE_PATH,
 }: EncryptFileOptions = {}): Promise<string> => {
   const source = JSON.parse(await readFile(sourcePath, 'utf8')) as GreetingsSource;
@@ -141,6 +152,10 @@ export const encryptGreetingsFile = async ({
       writeFile(join(outDir, `${id}${GREETING_FILE_EXTENSION}`), `${JSON.stringify(payload)}\n`)
     )
   );
+  // Rewritten whole, so a removed recipient's greeting stops being counted too.
+  await mkdir(dirname(receiptsPath), { recursive: true });
+  const receiptHashes = Object.fromEntries(files.map(({ id, receiptHash }) => [id, receiptHash]));
+  await writeFile(receiptsPath, `${JSON.stringify(receiptHashes, null, 2)}\n`);
 
   const lines = recipients.map(({ code, name }) => `${name}: ${code}`);
   if (!recipients.some(({ code }) => code === PUBLIC_GREETING_CODE)) {

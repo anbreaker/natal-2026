@@ -3,6 +3,7 @@ import {
   decryptGreeting,
   deriveGreetingSecrets,
   encryptGreeting,
+  hashOpenReceipt,
   normalizeCode,
 } from './greeting-crypto';
 
@@ -56,6 +57,23 @@ describe('deriveGreetingSecrets', () => {
 
     expect(id).toMatch(/^[0-9a-f]{64}$/);
     expect(id).not.toBe(await sha256Hex(CODE));
+  });
+
+  it('should derive an open receipt per code that is neither the id nor shared between codes', async () => {
+    const canonical = await deriveGreetingSecrets(CODE, TEST_KDF);
+    const typed = await deriveGreetingSecrets(' Reno Faro Canela Siete LUNA ', TEST_KDF);
+    const other = await deriveGreetingSecrets('reno-faro-canela-siete-sol', TEST_KDF);
+
+    expect(canonical.receipt).toMatch(/^[0-9a-f]{64}$/);
+    expect(typed.receipt).toBe(canonical.receipt);
+    expect(canonical.receipt).not.toBe(canonical.id);
+    expect(other.receipt).not.toBe(canonical.receipt);
+  });
+
+  it('should hash a receipt to the SHA-256 hex the server stores', async () => {
+    const { receipt } = await deriveGreetingSecrets(CODE, TEST_KDF);
+
+    expect(await hashOpenReceipt(receipt)).toBe(await sha256Hex(receipt));
   });
 });
 
