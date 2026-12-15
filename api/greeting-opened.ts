@@ -13,6 +13,8 @@ const HEX_64 = /^[0-9a-f]{64}$/;
 
 interface OpenHandlerDeps {
   now: () => Date;
+  /** While true, genuine opens are acknowledged but not stored, so nobody's visit counts. */
+  paused?: boolean;
   /** Greeting id to the SHA-256 hex of its open receipt, written by `npm run greetings:encrypt`. */
   receipts: Record<string, string>;
   store: OpenStore | null;
@@ -54,12 +56,18 @@ const isGenuineOpen = ({ id, receipt }: OpenReport, receipts: Record<string, str
   );
 };
 
+/** Set GREETING_OPENS_PAUSED=true in Vercel and redeploy to stop counting; existing counts stay. */
+export const isOpenCountPaused = (env: { GREETING_OPENS_PAUSED?: string }): boolean =>
+  env.GREETING_OPENS_PAUSED === 'true';
+
 export const createOpenHandler =
-  ({ now, receipts, store }: OpenHandlerDeps) =>
+  ({ now, paused = false, receipts, store }: OpenHandlerDeps) =>
   async (request: Request): Promise<Response> => {
     const report = parseReport(await request.text());
     if (!report) return new Response(null, { status: 400 });
     if (!isGenuineOpen(report, receipts)) return new Response(null, { status: 403 });
+    // 204 like a recorded open, so pausing changes nothing a visitor can see.
+    if (paused) return new Response(null, { status: 204 });
     if (!store) return new Response(null, { status: 503 });
 
     try {
@@ -73,6 +81,7 @@ export const createOpenHandler =
 
 export const POST = createOpenHandler({
   now: () => new Date(),
+  paused: isOpenCountPaused(process.env),
   receipts: receiptHashes,
   store: createUpstashStore(process.env),
 });
