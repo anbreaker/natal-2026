@@ -81,6 +81,14 @@ What it protects, and what it does not:
 
 `*.local.json` is git-ignored: **never commit `greetings.local.json`**, it holds the plaintext and the codes. Every run rebuilds `public/assets/greetings/` from scratch, so removed recipients disappear.
 
+### 📊 Analytics and open counter
+
+- **Web Analytics**: Vercel Web Analytics (cookieless) loads only in production builds, from `src/main.ts`.
+- **Open counter**: after a greeting decrypts, the production app posts `{ id, receipt }` to `/api/greeting-opened` (`api/greeting-opened.ts`). The receipt is a third HKDF output of the code, so only someone who knew the code can produce it. The function checks it against the hashes in `api/_data/open-receipts.json`, written by `npm run greetings:encrypt`, and stores a count plus the first and last open time per greeting in Upstash for Redis. It stores no IP and nothing about the visitor.
+- **Not counted**: the dev server (`npm run dev`) never reports opens, so rereading greetings locally is free.
+- **Reading the counts**: link the project (`npx vercel link`), then put `KV_REST_API_URL` and `KV_REST_API_READ_ONLY_TOKEN` in `.env.local`. They are Sensitive in Vercel, so `vercel env pull` writes them blank: copy them from the Upstash dashboard. Then run `npm run greetings:opens`, which prints each recipient's name (from `greetings.local.json`) with its count.
+- **Pausing**: set `GREETING_OPENS_PAUSED=true` in the Vercel production environment and redeploy. Genuine opens still get `204`, but nothing is stored. Remove the variable and redeploy to resume; existing counts are kept.
+
 ### 🏗️ Architecture
 
 Screaming architecture: folders are named after the business domain, not after a technical layer.
@@ -136,6 +144,7 @@ npm run commit:validate -- "docs(readme): refresh"
 
 # Greetings
 npm run greetings:encrypt
+npm run greetings:opens    # open counts per recipient (needs .env.local)
 
 # Build and preview
 npm run build              # production build into dist/
@@ -161,7 +170,7 @@ npm run preview
 
 ### 🚀 Deployment
 
-Live at [natal2026.rootdevs.es](https://natal2026.rootdevs.es), hosted on Vercel (free plan). `main` is the production branch; `develop` and pull requests get preview deployments. `vercel.json` sets `vite build`, the `dist` output and the SPA rewrite, which leaves `/assets/` alone so a missing greeting answers 404.
+Live at [natal2026.rootdevs.es](https://natal2026.rootdevs.es), hosted on Vercel (free plan). `main` is the production branch; `develop` and pull requests get preview deployments. `vercel.json` sets `vite build`, the `dist` output and the SPA rewrite, which leaves `/assets/` and `/api/` alone so a missing greeting answers 404 and the open counter function is reachable.
 
 ### 🧾 Commit convention
 
@@ -244,6 +253,14 @@ Qué protege y qué no:
 
 `*.local.json` está ignorado por git: **nunca commitees `greetings.local.json`**, contiene los textos y los códigos. Cada ejecución reconstruye `public/assets/greetings/` desde cero, así que los destinatarios eliminados desaparecen.
 
+### 📊 Analítica y contador de aperturas
+
+- **Web Analytics**: Vercel Web Analytics (sin cookies) solo se carga en los builds de producción, desde `src/main.ts`.
+- **Contador de aperturas**: cuando un saludo se descifra, la app de producción envía `{ id, receipt }` a `/api/greeting-opened` (`api/greeting-opened.ts`). El recibo es una tercera salida HKDF del código, así que solo puede generarlo quien conocía el código. La función lo compara con los hashes de `api/_data/open-receipts.json`, que escribe `npm run greetings:encrypt`, y guarda en Upstash for Redis un contador y la primera y la última apertura de cada saludo. No guarda IPs ni nada del visitante.
+- **Lo que no cuenta**: el servidor de desarrollo (`npm run dev`) nunca informa de aperturas, así que releer los saludos en local no suma.
+- **Leer los contadores**: vincula el proyecto (`npx vercel link`) y pon `KV_REST_API_URL` y `KV_REST_API_READ_ONLY_TOKEN` en `.env.local`. En Vercel son variables Sensitive y `vercel env pull` las deja vacías: cópialas del panel de Upstash. Después ejecuta `npm run greetings:opens`, que muestra el nombre de cada destinatario (de `greetings.local.json`) con su contador.
+- **Pausar el conteo**: crea `GREETING_OPENS_PAUSED=true` en el entorno de producción de Vercel y redespliega. Las aperturas válidas siguen recibiendo `204`, pero no se guarda nada. Para reanudarlo, borra la variable y redespliega; los contadores existentes se conservan.
+
 ### 🏗️ Arquitectura
 
 Screaming architecture: las carpetas se nombran por el dominio de negocio, no por una capa técnica.
@@ -299,6 +316,7 @@ npm run commit:validate -- "docs(readme): refresh"
 
 # Saludos
 npm run greetings:encrypt
+npm run greetings:opens    # aperturas por destinatario (necesita .env.local)
 
 # Build y preview
 npm run build              # build de producción en dist/
@@ -324,7 +342,7 @@ npm run preview
 
 ### 🚀 Despliegue
 
-Publicado en [natal2026.rootdevs.es](https://natal2026.rootdevs.es), alojado en Vercel (plan gratuito). `main` es la rama de producción; `develop` y los pull requests generan despliegues de preview. `vercel.json` fija `vite build`, la salida `dist` y la reescritura SPA, que deja fuera `/assets/` para que un saludo inexistente responda 404.
+Publicado en [natal2026.rootdevs.es](https://natal2026.rootdevs.es), alojado en Vercel (plan gratuito). `main` es la rama de producción; `develop` y los pull requests generan despliegues de preview. `vercel.json` fija `vite build`, la salida `dist` y la reescritura SPA, que deja fuera `/assets/` y `/api/` para que un saludo inexistente responda 404 y la función del contador sea accesible.
 
 ### 🧾 Convención de commits
 
@@ -407,6 +425,14 @@ O que protege e o que não protege:
 
 `*.local.json` é ignorado pelo git: **nunca faças _commit_ de `greetings.local.json`**, contém os textos e os códigos. Cada execução reconstrói `public/assets/greetings/` do zero, por isso os destinatários removidos desaparecem.
 
+### 📊 Analítica e contador de aberturas
+
+- **Web Analytics**: o Vercel Web Analytics (sem _cookies_) só é carregado nos _builds_ de produção, a partir de `src/main.ts`.
+- **Contador de aberturas**: quando uma mensagem é decifrada, a aplicação de produção envia `{ id, receipt }` para `/api/greeting-opened` (`api/greeting-opened.ts`). O recibo é uma terceira saída HKDF do código, por isso só o pode gerar quem conhecia o código. A função compara-o com os _hashes_ de `api/_data/open-receipts.json`, escritos por `npm run greetings:encrypt`, e guarda no Upstash for Redis um contador e a primeira e a última abertura de cada mensagem. Não guarda IPs nem nada sobre o visitante.
+- **O que não conta**: o servidor de desenvolvimento (`npm run dev`) nunca comunica aberturas, por isso reler as mensagens localmente não soma.
+- **Ler os contadores**: liga o projeto (`npx vercel link`) e coloca `KV_REST_API_URL` e `KV_REST_API_READ_ONLY_TOKEN` em `.env.local`. Na Vercel são variáveis Sensitive e o `vercel env pull` deixa-as vazias: copia-as do painel do Upstash. Depois executa `npm run greetings:opens`, que mostra o nome de cada destinatário (de `greetings.local.json`) com o seu contador.
+- **Pausar a contagem**: cria `GREETING_OPENS_PAUSED=true` no ambiente de produção da Vercel e volta a fazer _deploy_. As aberturas válidas continuam a receber `204`, mas nada é guardado. Para retomar, apaga a variável e volta a fazer _deploy_; os contadores existentes mantêm-se.
+
 ### 🏗️ Arquitetura
 
 _Screaming architecture_: as pastas têm o nome do domínio de negócio, não de uma camada técnica.
@@ -462,6 +488,7 @@ npm run commit:validate -- "docs(readme): refresh"
 
 # Mensagens
 npm run greetings:encrypt
+npm run greetings:opens    # aberturas por destinatário (precisa de .env.local)
 
 # Build e preview
 npm run build              # build de produção em dist/
@@ -487,7 +514,7 @@ npm run preview
 
 ### 🚀 _Deploy_
 
-Publicado em [natal2026.rootdevs.es](https://natal2026.rootdevs.es), alojado na Vercel (plano gratuito). `main` é o ramo de produção; `develop` e os _pull requests_ geram _deploys_ de pré-visualização. `vercel.json` define `vite build`, a saída `dist` e a reescrita SPA, que deixa de fora `/assets/` para que uma mensagem inexistente responda 404.
+Publicado em [natal2026.rootdevs.es](https://natal2026.rootdevs.es), alojado na Vercel (plano gratuito). `main` é o ramo de produção; `develop` e os _pull requests_ geram _deploys_ de pré-visualização. `vercel.json` define `vite build`, a saída `dist` e a reescrita SPA, que deixa de fora `/assets/` e `/api/` para que uma mensagem inexistente responda 404 e a função do contador esteja acessível.
 
 ### 🧾 Convenção de _commits_
 
