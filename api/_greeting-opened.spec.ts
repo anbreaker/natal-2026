@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { createHash } from 'node:crypto';
 
-import { createOpenHandler, type OpenStore } from './greeting-opened.js';
+import { createOpenHandler, isOpenCountPaused, type OpenStore } from './greeting-opened.js';
 
 const ID = 'a'.repeat(64);
 const RECEIPT = 'b'.repeat(64);
@@ -70,6 +70,24 @@ describe('greeting-opened', () => {
     const response = await handle(openRequest({ id: ID, receipt: RECEIPT }));
 
     expect(response.status).toBe(503);
+  });
+
+  it('should accept a genuine open without recording it while counting is paused', async () => {
+    const store = createStore();
+    const handle = createOpenHandler({ now: () => NOW, paused: true, receipts: RECEIPTS, store });
+
+    const response = await handle(openRequest({ id: ID, receipt: RECEIPT }));
+
+    expect(response.status).toBe(204);
+    expect(store.record).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['true', true],
+    ['false', false],
+    [undefined, false],
+  ])('should read GREETING_OPENS_PAUSED=%s as paused: %s', (value, expected) => {
+    expect(isOpenCountPaused({ GREETING_OPENS_PAUSED: value })).toBe(expected);
   });
 
   it('should answer 502 when the store fails', async () => {
